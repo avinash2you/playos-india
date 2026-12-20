@@ -9,4 +9,11 @@ export {
   type AppEnv,
   type DbEnv,
 } from "./env";
-export { closeDb, createDbClient, getDb, type DbClient } from "./client";
+export {
+  closeDb,
+  createDbClient,
+  getDb,
+  type DbClient,
+  type DbSchema,
+} from "./client";
+export * from "./schema";
