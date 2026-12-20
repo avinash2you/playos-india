@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { coordinatesSchema, sportSlugSchema, uuidSchema } from "./common";
+import {
+  coordinatesSchema,
+  dayOfWeekSchema,
+  positivePaiseSchema,
+  slotTimeSchema,
+  sportSlugSchema,
+  uuidSchema,
+} from "./common";
 
 export const RESERVED_VENUE_SLUGS = [
   "admin",
@@ -113,3 +120,37 @@ export const courtDtoSchema = z.object({
 });
 
 export type CourtDTO = z.infer<typeof courtDtoSchema>;
+
+function timeStrToMinutes(value: string): number {
+  const [hoursStr, minutesStr] = value.split(":");
+  return Number(hoursStr) * 60 + Number(minutesStr);
+}
+
+export const createPricingRuleInputSchema = z
+  .object({
+    courtId: uuidSchema,
+    dayOfWeek: dayOfWeekSchema,
+    startTime: slotTimeSchema,
+    endTime: slotTimeSchema,
+    pricePaise: positivePaiseSchema,
+  })
+  .refine(
+    (value) => timeStrToMinutes(value.startTime) < timeStrToMinutes(value.endTime),
+    {
+      message: "startTime must be strictly earlier than endTime",
+      path: ["endTime"],
+    },
+  );
+
+export type CreatePricingRuleInput = z.infer<typeof createPricingRuleInputSchema>;
+
+export const pricingRuleDtoSchema = z.object({
+  id: z.string().uuid(),
+  courtId: z.string().uuid(),
+  dayOfWeek: dayOfWeekSchema,
+  startTime: z.string(),
+  endTime: z.string(),
+  pricePaise: positivePaiseSchema,
+});
+
+export type PricingRuleDTO = z.infer<typeof pricingRuleDtoSchema>;
