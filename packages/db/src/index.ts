@@ -17,3 +17,18 @@ export {
   type DbSchema,
 } from "./client";
 export * from "./schema";
+export {
+  seedProdReference,
+  type AnyPlayosDb,
+  type ProdReferenceSeedSummary,
+} from "./seed-prod-reference";
+export { seedDev, type DevSeedSummary } from "./seed-dev";
+export {
+  findServiceableLocalityForPoint,
+  haversineDistanceMeters,
+  isPointInPolygon,
+  parseWktPoint,
+  parseWktPolygon,
+  type LatLngPoint,
+  type ServiceableLocalityMatch,
+} from "./spatial";
