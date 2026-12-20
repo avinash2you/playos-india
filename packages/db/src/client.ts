@@ -1,8 +1,10 @@
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres, { type Sql } from "postgres";
 import { parseEnv } from "./env";
+import * as schema from "./schema";
 
-export type DbClient = PostgresJsDatabase<Record<string, never>>;
+export type DbSchema = typeof schema;
+export type DbClient = PostgresJsDatabase<DbSchema>;
 
 interface GlobalDbState {
   __playosSql?: Sql;
@@ -24,7 +26,7 @@ export function createDbClient(rawEnv: NodeJS.ProcessEnv = process.env): {
     prepare: false,
     max: env.APP_ENV === "production" ? 10 : 5,
   });
-  const db = drizzle(sql);
+  const db = drizzle(sql, { schema });
   return { db, sql };
 }
 
