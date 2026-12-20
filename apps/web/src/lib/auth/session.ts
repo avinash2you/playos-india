@@ -168,8 +168,7 @@ export interface SessionCookieOptions {
 export function buildSessionCookieOptions(
   maxAge: number = DEFAULT_SESSION_TTL_SECONDS,
 ): SessionCookieOptions {
-  const isProd =
-    process.env.APP_ENV === "production" || process.env.NODE_ENV === "production";
+  const isProd = process.env.APP_ENV === "production";
   return {
     httpOnly: true,
     secure: isProd,
