@@ -1,797 +1,397 @@
 {
   "labels": [
     {
-      "name": "epic",
-      "color": "0F172A",
-      "description": "High-level Phase 0/1 Epic tracking issue"
+      "name": "v2-upgrade",
+      "color": "4F46E5",
+      "description": "V2 Pan-India, Admin Control, Competitor Parity & Mobile App"
     },
     {
-      "name": "task",
-      "color": "059669",
-      "description": "Atomic single-PR development task for Antigravity"
+      "name": "admin",
+      "color": "BE185D",
+      "description": "Platform Admin Control Panel & Venue Approval"
     },
     {
-      "name": "infra",
-      "color": "475569",
-      "description": "Monorepo, CI/CD, Dev/Prod DB environments & tooling"
+      "name": "mobile",
+      "color": "0891B2",
+      "description": "Expo React Native iOS & Android App"
     },
     {
-      "name": "docs",
-      "color": "0284C7",
-      "description": "Architecture & engineering documentation"
+      "name": "motion",
+      "color": "8B5CF6",
+      "description": "Signature Spring Animations & Micro-Interactions"
     },
     {
-      "name": "db",
-      "color": "7C3AED",
-      "description": "PostgreSQL, PostGIS, Drizzle ORM & migrations"
-    },
-    {
-      "name": "backend",
-      "color": "2563EB",
-      "description": "Next.js Route Handlers, Redis, RBAC & APIs"
-    },
-    {
-      "name": "design",
-      "color": "D97706",
-      "description": "Visual assets, design tokens & UX specification"
-    },
-    {
-      "name": "ui",
-      "color": "10B981",
-      "description": "React Server Components, shadcn/ui & frontend views"
-    },
-    {
-      "name": "payments",
-      "color": "DC2626",
-      "description": "Razorpay PG, RazorpayX & double-entry ledger"
-    },
-    {
-      "name": "qa",
-      "color": "9333EA",
-      "description": "Vitest concurrency, ledger audit & Playwright E2E"
-    },
-    {
-      "name": "phase-0",
-      "color": "334155",
-      "description": "Phase 0 Foundation"
-    },
-    {
-      "name": "phase-1",
-      "color": "047857",
-      "description": "Phase 1 Venue OS & Branded Direct Web Booking"
+      "name": "social-play",
+      "color": "EA580C",
+      "description": "Open Games, Escrow Split-Pay, Chat & Sub Radar"
     }
   ],
   "epics": [
     {
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[EPIC 1] Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
+      "epicNumber": 11,
+      "milestone": "Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
+      "title": "[EPIC 11] Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
       "labels": [
         "epic",
-        "phase-0"
+        "v2-upgrade"
       ],
-      "goal": "Establish an isolated Turborepo + pnpm monorepo, strict Dev DB vs. Prod DB environment separation, zero-hardcoding DB-driven configuration tables for pan-India expansion (starting with West Hyderabad), PostgreSQL + PostGIS schema with mathematical anti-double-booking, and an immutable append-only double-entry ledger.",
-      "body": "### Business & Engineering Goal\nEstablish an isolated Turborepo + pnpm monorepo, strict Dev DB vs. Prod DB environment separation, zero-hardcoding DB-driven configuration tables for pan-India expansion (starting with West Hyderabad), PostgreSQL + PostGIS schema with mathematical anti-double-booking, and an immutable append-only double-entry ledger.\n\n### User Stories\n- US-1.1: As a platform engineer, I want an isolated Turborepo + pnpm monorepo with CI checks and separate Dev/Prod DB configs so development testing never touches production data.\n- US-1.2: As a product architect, I want cities, localities, sports, amenities, pricing, and fee rules stored in PostgreSQL reference tables (never hardcoded) so we can launch in West Hyderabad and expand pan-India with zero code changes.\n- US-1.3: As a backend architect, I want integer-paise currency columns, an append-only double-entry ledger, and a partial unique booking index so financial corruption and double-bookings are impossible at the database layer.\n\n### Atomic Tasks (7)\n- [ ] **[E1-T1] [Infra] Scaffold Turborepo + pnpm Monorepo & GitHub Actions CI**\n- [ ] **[E1-T2] [Infra/DB] Configure Strict Dev DB vs. Prod DB Environments & Safety Guards**\n- [ ] **[E1-T3] [Docs] Commit Five Canonical `/docs/` Architecture & Engineering Specs**\n- [ ] **[E1-T4] [Backend] Shared Zod Validators, Integer-Paise Guards & Error Envelope (`packages/validators`)**\n- [ ] **[E1-T5] [DB] Core Drizzle Schema & PostGIS Migration (`0001_core_tables.sql`)**\n- [ ] **[E1-T6] [DB] Immutable Double-Entry Ledger, Settlements, Webhooks & Notifications (`0002_ledger_and_ops.sql`)**\n- [ ] **[E1-T7] [DB] Separate Prod Reference Seed & Dev West Hyderabad Sample Seed Scripts**\n"
+      "goal": "Remove all regional lock-ins, commit Drizzle migration journal, fix local Dev OTP visibility, finish remaining Epic 10 QA gates, and add database support for Admin Venue Approval (`pending_approval -> approved/rejected`), Venue Amenities/Reviews, Open Games Escrow, Elo Ratings, and Passes.",
+      "body": "### Business & Engineering Goal\nRemove all regional lock-ins, commit Drizzle migration journal, fix local Dev OTP visibility, finish remaining Epic 10 QA gates, and add database support for Admin Venue Approval (`pending_approval -> approved/rejected`), Venue Amenities/Reviews, Open Games Escrow, Elo Ratings, and Passes.\n\n### User Stories\n- US-11.1: As a developer, I want `pnpm db:migrate:dev` and `pnpm db:migrate:prod` to work out of the box and Dev OTPs to print cleanly in local console so onboarding takes 1 minute.\n- US-11.2: As a platform admin, I want every newly submitted venue to enter `pending_approval` status so no unverified venue ever goes live publicly without my approval.\n- US-11.3: As a product architect, I want pan-India database tables for venue amenities, verified reviews, open hosted games, escrow splits, Elo ratings, and passes so every competitor feature is 100% DB-driven.\n\n### Atomic Tasks (4)\n- [ ] **[E11-T1] [DB/Infra] Commit Drizzle `meta/_journal.json`, Fix Seed Exit & Dev OTP Console Output**\n- [ ] **[E11-T2] [DB/Backend] Add Venue Approval Workflow, Amenities & Reviews Schema (`0003_pan_india_approval_and_discovery.sql`)**\n- [ ] **[E11-T3] [DB/Backend] Add Open Games Escrow, Match Chat, Elo Ratings, Passes & Tournaments Schema (`0004_social_play_and_moat.sql`)**\n- [ ] **[E11-T4] [QA] Complete Remaining Epic 10 Verification Gates (`E10-T2`, `E10-T3`, `E10-T4`)**\n"
     },
     {
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[EPIC 2] Antigravity Visual Asset Pack & Design System",
+      "epicNumber": 12,
+      "milestone": "Epic 12: Pan-India Platform Admin Control Panel (`/admin`)",
+      "title": "[EPIC 12] Pan-India Platform Admin Control Panel (`/admin`)",
       "labels": [
         "epic",
-        "phase-0"
+        "v2-upgrade"
       ],
-      "goal": "Generate all 10 local visual assets natively via Antigravity (zero external URLs), lock them into the strongly typed `APP_ASSETS` registry, and configure the Deep Slate + Electric Emerald design system before any UI views are constructed.",
-      "body": "### Business & Engineering Goal\nGenerate all 10 local visual assets natively via Antigravity (zero external URLs), lock them into the strongly typed `APP_ASSETS` registry, and configure the Deep Slate + Electric Emerald design system before any UI views are constructed.\n\n### User Stories\n- US-2.1: As a product designer, I want all 10 sport, hero, fallback, empty-state, and OpenGraph visuals stored locally and strongly typed so images load instantaneously with zero broken links.\n- US-2.2: As a frontend engineer, I want shared Tailwind tokens and accessible shadcn/ui components so public booking and Venue OS screens feel fast, modern, and cohesive.\n\n### Atomic Tasks (5)\n- [ ] **[E2-T1] [Design] Generate Hero & Sport Category WebP Assets (4 Local Assets)**\n- [ ] **[E2-T2] [Design] Generate Venue Fallbacks, Empty States & WhatsApp OG Banner (6 Local Assets)**\n- [ ] **[E2-T3] [Design/UI] Strongly Typed `APP_ASSETS` Registry & Zero-External-URL Build Guard**\n- [ ] **[E2-T4] [Design/UI] Tailwind Design Tokens, Inter Typography & INR Paise Formatter**\n- [ ] **[E2-T5] [UI/Design] Core Accessible shadcn/ui Primitives (`packages/ui`)**\n"
+      "goal": "Give Platform Admins complete operational control over where PlayOS India launches (any Indian city/locality), which sports and rules are active, and which venues are approved to go live—zero code changes required for pan-India expansion.",
+      "body": "### Business & Engineering Goal\nGive Platform Admins complete operational control over where PlayOS India launches (any Indian city/locality), which sports and rules are active, and which venues are approved to go live—zero code changes required for pan-India expansion.\n\n### User Stories\n- US-12.1: As a platform admin, I want to add, edit, and toggle any Indian city and locality live/paused with map coordinates and service radius so we control national expansion dynamically.\n- US-12.2: As a platform admin, I want a Venue Approval Queue where I inspect submitted venues (address, courts, UPI/bank details) and click Approve or Reject with a reason before they appear to players.\n- US-12.3: As a platform admin, I want to manage active sports, platform commission %, hold TTL, cancellation cutoff, and Show-Up Guarantee credit from `/admin`.\n\n### Atomic Tasks (4)\n- [ ] **[E12-T1] [Backend/Admin] Admin APIs: Pan-India Cities, Localities & Sports Catalog CRUD (`/api/admin/regions`, `/api/admin/sports`)**\n- [ ] **[E12-T2] [Backend/Admin] Admin APIs: Venue Approval Queue (`Approve` / `Reject` / `Suspend`) & Platform Configs**\n- [ ] **[E12-T3] [UI/Design/Admin/Motion] Admin Control Panel Shell (`/admin`) & Venue Approval Queue UI**\n- [ ] **[E12-T4] [UI/Design/Admin/Motion] Admin Pan-India City/Locality Launch Manager, Sports & Config UI (`/admin/regions`, `/admin/settings`)**\n"
     },
     {
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[EPIC 3] Phone OTP Authentication & Role-Based Access Control",
+      "epicNumber": 13,
+      "milestone": "Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign",
+      "title": "[EPIC 13] Signature Motion System & Complete Consumer + Venue OS Web Redesign",
       "labels": [
         "epic",
-        "phase-1"
+        "v2-upgrade"
       ],
-      "goal": "Deliver frictionless `+91` Indian Phone OTP authentication with Redis rate limiting, HTTP-only session cookies, strict RBAC middleware, and mobile-first login UIs.",
-      "body": "### Business & Engineering Goal\nDeliver frictionless `+91` Indian Phone OTP authentication with Redis rate limiting, HTTP-only session cookies, strict RBAC middleware, and mobile-first login UIs.\n\n### User Stories\n- US-3.1: As a player, I want to verify my `+91` phone number via 6-digit OTP inline during checkout so I can book without passwords.\n- US-3.2: As a venue owner or staff member, I want role-protected routes and APIs so unauthorized users cannot access pricing, grids, or settlements.\n\n### Atomic Tasks (5)\n- [ ] **[E3-T1] [Backend] OTP Provider Abstraction, Redis Rate Limiter & Session Token Service**\n- [ ] **[E3-T2] [Backend] Auth API Route Handlers (`otp/send`, `otp/verify`, `logout`)**\n- [ ] **[E3-T3] [Backend] Next.js RBAC Middleware & Venue Ownership Authorization Guards**\n- [ ] **[E3-T4] [UI/Design] Venue OS Login Page (`/login`) with `+91` Phone & 6-Digit OTP UI**\n- [ ] **[E3-T5] [UI/Design] Inline Mobile OTP Quick-Login Widget (For Checkout Drawer)**\n"
+      "goal": "Transform the basic web interface into a flagship, animation-rich consumer product matching the attached Duet reference videos (aurora morphing headers, OTP wave -> orbiting petal loader -> starburst verified badge) with a complete Pan-India Discovery Home (`/`), rich Venue pages, Player `My Bookings` wallet, and unified navigation.",
+      "body": "### Business & Engineering Goal\nTransform the basic web interface into a flagship, animation-rich consumer product matching the attached Duet reference videos (aurora morphing headers, OTP wave -> orbiting petal loader -> starburst verified badge) with a complete Pan-India Discovery Home (`/`), rich Venue pages, Player `My Bookings` wallet, and unified navigation.\n\n### User Stories\n- US-13.1: As a player opening PlayOS India, I want a stunning, fluid home screen where I pick my city/area, filter by sport/price/amenities, and browse Admin-approved venues with live availability and instant booking.\n- US-13.2: As a player logging in via OTP, I want the exact fluid motion experience—morphing aurora header, wave-entering OTP pills, orbiting petal spinner while verifying, shake on wrong code, and a blooming emerald verified badge on success.\n- US-13.3: As a player, I want a `My Bookings` hub (`/my-bookings`) to view upcoming/past games, open my QR pass anytime, or cancel for an instant 100% refund.\n\n### Atomic Tasks (4)\n- [ ] **[E13-T1] [UI/Design/Motion] Install `framer-motion` & Build Signature Motion Primitives (`AuroraHeader`, `AnimatedOtpFlow`, `SpringSheet`)**\n- [ ] **[E13-T2] [Backend] Public Pan-India Discovery & Player Bookings APIs (`GET /api/public/venues`, `GET /api/bookings/me`)**\n- [ ] **[E13-T3] [UI/Design/Motion] Build Complete Consumer Home & Pan-India Discovery App (`/`) + Unified App Shell**\n- [ ] **[E13-T4] [UI/Design/Motion] Upgrade `/login`, `/v/[slug]`, `/my-bookings` & Venue OS with Signature Motion & Approval Status**\n"
     },
     {
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[EPIC 4] Venue OS — Onboarding, Court Setup & Dynamic Pricing",
+      "epicNumber": 14,
+      "milestone": "Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)",
+      "title": "[EPIC 14] Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)",
       "labels": [
         "epic",
-        "phase-1"
+        "v2-upgrade"
       ],
-      "goal": "Enable venue owners to onboard facilities against DB-driven serviceable localities, claim branded `/v/[slug]` links, configure courts from DB-driven sports catalog, and manage dynamic hourly pricing rules in integer paise.",
-      "body": "### Business & Engineering Goal\nEnable venue owners to onboard facilities against DB-driven serviceable localities, claim branded `/v/[slug]` links, configure courts from DB-driven sports catalog, and manage dynamic hourly pricing rules in integer paise.\n\n### User Stories\n- US-4.1: As a venue owner, I want to onboard my venue by picking from active DB-driven cities/localities and claiming my `/v/[slug]` URL so I can share my 0%-commission link immediately.\n- US-4.2: As a venue owner, I want to configure courts and set weekday off-peak, weekday evening peak, and weekend hourly rates without overlapping rules.\n\n### Atomic Tasks (6)\n- [ ] **[E4-T1] [Backend] Public Reference Catalog API (`GET /api/public/config` — Cities, Localities & Sports)**\n- [ ] **[E4-T2] [Backend] Venue Onboarding API (`POST /api/venue-os/venues`) & Branded Slug Generator**\n- [ ] **[E4-T3] [Backend] Court Inventory API (`POST /api/venue-os/courts`)**\n- [ ] **[E4-T4] [Backend] Dynamic Hourly Pricing Rules API (`POST /api/venue-os/pricing-rules`) & Calculator**\n- [ ] **[E4-T5] [UI/Design] Venue OS Dashboard Layout & Onboarding Wizard (`/dashboard/onboarding`)**\n- [ ] **[E4-T6] [UI/Design] Court Inventory Manager & Visual Pricing Matrix Editor (`/dashboard/courts`, `/dashboard/pricing`)**\n"
+      "goal": "Deliver Playo/Hudle's core social-play features upgraded with our unfair anti-scam moat: Verified-Host Open Games with atomic UPI Escrow Split-Pay, Match Coordination Chat, 1-tap Emergency Sub Radar (5 km), and automated ₹150 Show-Up Guarantee wallet credit on late venue cancellations.",
+      "body": "### Business & Engineering Goal\nDeliver Playo/Hudle's core social-play features upgraded with our unfair anti-scam moat: Verified-Host Open Games with atomic UPI Escrow Split-Pay, Match Coordination Chat, 1-tap Emergency Sub Radar (5 km), and automated ₹150 Show-Up Guarantee wallet credit on late venue cancellations.\n\n### User Stories\n- US-14.1: As a player who booked a court, I want to host an Open Game where joining players pay their split into PlayOS Escrow so nobody can scam or ghost me off-app.\n- US-14.2: As a solo player, I want to browse open games near me by sport and skill level, join with 1-tap UPI split-pay, and coordinate in a clean match chat.\n- US-14.3: As a host facing a last-minute dropout, I want a 1-tap 'Need 1 Player' Emergency Sub Radar alert to nearby matching players so my game never cancels.\n- US-14.4: As a player, if a venue cancels within 4 hours of kickoff, I want an automatic 100% refund PLUS a ₹150 Show-Up Guarantee wallet credit funded from the venue's reliability penalty.\n\n### Atomic Tasks (3)\n- [ ] **[E14-T1] [Backend/Payments/Social-Play] Open Games & Atomic Escrow Split-Pay APIs (`/api/games`, `/join`, `/release`)**\n- [ ] **[E14-T2] [Backend/Social-Play] Utility Match Chat, Emergency Sub Radar (5 km) & Show-Up Guarantee Engine**\n- [ ] **[E14-T3] [UI/Design/Motion/Social-Play] Open Games Lobby (`/games`), Host Game Modal, Match Chat & Sub Radar UI**\n"
     },
     {
-      "epicNumber": 5,
-      "milestone": "Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking",
-      "title": "[EPIC 5] Real-Time Availability Engine & 5-Minute Redis Slot Locking",
+      "epicNumber": 15,
+      "milestone": "Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments",
+      "title": "[EPIC 15] Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments",
       "labels": [
         "epic",
-        "phase-1"
+        "v2-upgrade"
       ],
-      "goal": "Build the real-time IST slot availability matrix and 5-minute atomic Upstash Redis distributed lock (`SET NX EX 300`) with DB expiration sweeping to prevent checkout race conditions.",
-      "body": "### Business & Engineering Goal\nBuild the real-time IST slot availability matrix and 5-minute atomic Upstash Redis distributed lock (`SET NX EX 300`) with DB expiration sweeping to prevent checkout race conditions.\n\n### User Stories\n- US-5.1: As a player, I want to view live `available`, `held`, and `booked` slots for any court and IST date so I never attempt to pay for a taken court.\n- US-5.2: As a backend engineer, I want every checkout hold to acquire an atomic 300-second Redis lock and auto-expire abandoned holds so peak evening traffic never double-books.\n\n### Atomic Tasks (4)\n- [ ] **[E5-T1] [Backend] Upstash Redis Atomic Slot Lock (`SET NX EX 300`) & Ownership-Safe Release**\n- [ ] **[E5-T2] [Backend] Public Venue & Real-Time Slot Matrix APIs (`GET /api/public/venues/[slug]` & `/slots`)**\n- [ ] **[E5-T3] [Backend] Atomic Slot Hold API (`POST /api/bookings/hold`) & Fee Attribution**\n- [ ] **[E5-T4] [Backend] Orphaned `pending_payment` Expiration Sweeper & Internal Cron Route**\n"
+      "goal": "Deliver Playo/Hudle retention loops upgraded with integrity: dual-confirmed post-match Elo skill ratings, city/locality leaderboards, Off-Peak / Venue Passes, and weekend Tournament & Corporate League brackets.",
+      "body": "### Business & Engineering Goal\nDeliver Playo/Hudle retention loops upgraded with integrity: dual-confirmed post-match Elo skill ratings, city/locality leaderboards, Off-Peak / Venue Passes, and weekend Tournament & Corporate League brackets.\n\n### User Stories\n- US-15.1: As a competitive player, I want dual-confirmed post-match score logging that updates my verified Elo rating and places me on my city's leaderboard.\n- US-15.2: As a regular player, I want to buy an Off-Peak Pass or Venue Membership bundle to save on weekday slots.\n- US-15.3: As a player or corporate organizer, I want to browse and register for local tournaments and view live elimination/round-robin brackets.\n\n### Atomic Tasks (3)\n- [ ] **[E15-T1] [Backend/Social-Play] Dual-Confirmed Match Scoring, Elo Rating Engine & City Leaderboards API**\n- [ ] **[E15-T2] [Backend/Payments] Off-Peak / Venue Passes & Tournament Bracket APIs (`/api/passes`, `/api/tournaments`)**\n- [ ] **[E15-T3] [UI/Design/Motion] Player Profile, Elo Leaderboards (`/leaderboards`), Passes (`/passes`) & Tournaments (`/tournaments`) UI**\n"
     },
     {
-      "epicNumber": 6,
-      "milestone": "Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
-      "title": "[EPIC 6] Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
+      "epicNumber": 16,
+      "milestone": "Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
+      "title": "[EPIC 16] Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
       "labels": [
         "epic",
-        "phase-1"
+        "v2-upgrade"
       ],
-      "goal": "Abstract all Razorpay PG and RazorpayX calls behind `PaymentProvider` for RBI September 2025 compliance, process `payment.captured` webhooks with strict idempotency, record balanced double-entry ledger rows, and dispatch WhatsApp QR tickets.",
-      "body": "### Business & Engineering Goal\nAbstract all Razorpay PG and RazorpayX calls behind `PaymentProvider` for RBI September 2025 compliance, process `payment.captured` webhooks with strict idempotency, record balanced double-entry ledger rows, and dispatch WhatsApp QR tickets.\n\n### User Stories\n- US-6.1: As a founder, I want all gateway calls behind `PaymentProvider` so Phase 1 complies with RBI PA rules via Razorpay PG + RazorpayX and can swap to Razorpay Route later without rewriting checkout.\n- US-6.2: As a finance lead, I want duplicate Razorpay webhooks to return `200 OK` without duplicating ledger entries so daily reconciliation variance stays `0.00%`.\n\n### Atomic Tasks (4)\n- [ ] **[E6-T1] [Payments] `PaymentProvider` Interface, Razorpay PG/RazorpayX Adapter & Mock Provider**\n- [ ] **[E6-T2] [Payments] Append-Only Double-Entry Ledger Service & `venue_regulars` Attribution Engine**\n- [ ] **[E6-T3] [Backend/Payments] Idempotent `POST /api/webhooks/razorpay` Handler**\n- [ ] **[E6-T4] [Backend] Signed HMAC QR Ticket Generator & Pluggable WhatsApp `NotificationProvider`**\n"
-    },
-    {
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[EPIC 7] Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "labels": [
-        "epic",
-        "phase-1"
-      ],
-      "goal": "Deliver a fast, zero-install mobile web booking experience (`/[domain]/v/[slug]`) using React Server Components, local Antigravity visuals, dynamic WhatsApp OpenGraph previews, real-time slot selection, and sub-15-second UPI checkout.",
-      "body": "### Business & Engineering Goal\nDeliver a fast, zero-install mobile web booking experience (`/[domain]/v/[slug]`) using React Server Components, local Antigravity visuals, dynamic WhatsApp OpenGraph previews, real-time slot selection, and sub-15-second UPI checkout.\n\n### User Stories\n- US-7.1: As a player clicking a venue's WhatsApp bio link, I want rich preview cards, crisp sport imagery, live court availability, and instant UPI checkout so I can book in under 15 seconds.\n- US-7.2: As a player, I want an instant confirmation pass with a dynamic QR code and offline 6-digit PIN so I can check in smoothly even on weak mobile signal.\n\n### Atomic Tasks (5)\n- [ ] **[E7-T1] [UI/Design] RSC Branded Venue Page (`/v/[slug]`), Hero Banner & WhatsApp OG Metadata**\n- [ ] **[E7-T2] [UI/Design] DB-Driven Sport Filter Pills & 7-Day IST Horizontal Date Strip**\n- [ ] **[E7-T3] [UI/Design] Real-Time Court-by-Hour Slot Availability Grid & Empty State**\n- [ ] **[E7-T4] [UI/Design] Mobile Bottom-Sheet UPI Checkout Drawer & 5-Minute Countdown Timer**\n- [ ] **[E7-T5] [UI/Design] Booking Confirmation Pass (`/bookings/[id]`) with Dynamic SVG QR & 6-Digit PIN**\n"
-    },
-    {
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[EPIC 8] Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "labels": [
-        "epic",
-        "phase-1"
-      ],
-      "goal": "Equip venue front-desk staff with a live color-coded schedule grid, 1-tap offline walk-in booking (cash/UPI), and camera QR + 6-digit PIN check-in validation.",
-      "body": "### Business & Engineering Goal\nEquip venue front-desk staff with a live color-coded schedule grid, 1-tap offline walk-in booking (cash/UPI), and camera QR + 6-digit PIN check-in validation.\n\n### User Stories\n- US-8.1: As a receptionist, I want to tap any open cell on the live court grid and log a walk-in booking in under 5 seconds so offline bookings never collide with online checkouts.\n- US-8.2: As a receptionist, I want to scan a player's QR code or enter their 6-digit PIN to mark them `checked_in` instantaneously.\n\n### Atomic Tasks (5)\n- [ ] **[E8-T1] [Backend] Live Desk Slot Grid API (`GET /api/venue-os/venues/[id]/grid`)**\n- [ ] **[E8-T2] [Backend] 1-Tap Offline Walk-In Booking API (`POST /api/venue-os/walk-ins`)**\n- [ ] **[E8-T3] [Backend] Attendee QR HMAC & 6-Digit PIN Check-In API (`POST /api/venue-os/check-in`)**\n- [ ] **[E8-T4] [UI/Design] Receptionist Live Court Grid & 1-Tap Walk-In Modal (`/dashboard/grid`)**\n- [ ] **[E8-T5] [UI/Design] Camera QR Scanner & Offline 6-Digit PIN Keypad UI (`/dashboard/check-in`)**\n"
-    },
-    {
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[EPIC 9] Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "labels": [
-        "epic",
-        "phase-1"
-      ],
-      "goal": "Guarantee 100% full refunds (zero retained platform fee) with append-only offset ledger postings, automated T+1 RazorpayX batch payouts, and a transparent owner settlement portal.",
-      "body": "### Business & Engineering Goal\nGuarantee 100% full refunds (zero retained platform fee) with append-only offset ledger postings, automated T+1 RazorpayX batch payouts, and a transparent owner settlement portal.\n\n### User Stories\n- US-9.1: As a player or venue owner, I want qualifying or venue-initiated cancellations to refund 100% of court + platform fees automatically so trust is never broken.\n- US-9.2: As a venue owner, I want a T+1 settlement portal showing net payable balance, 0% direct revenue vs. 8% marketplace fee audit, and payout statuses.\n\n### Atomic Tasks (5)\n- [ ] **[E9-T1] [Backend/Payments] 100% Full-Refund Cancellation API (`POST /api/bookings/[id]/cancel`) & Offset Ledger**\n- [ ] **[E9-T2] [Payments] T+1 RazorpayX Batch Payout Job & Idempotent Settlement Ledger Posting**\n- [ ] **[E9-T3] [Backend] Venue Settlements History & Live Balance API (`GET /api/venue-os/venues/[id]/settlements`)**\n- [ ] **[E9-T4] [UI/Design] Player Self-Service Cancellation Dialog & Instant Refund Receipt UI**\n- [ ] **[E9-T5] [UI/Design] Venue Owner T+1 Settlement & Commission Audit Portal (`/dashboard/settlements`)**\n"
-    },
-    {
-      "epicNumber": 10,
-      "milestone": "Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "title": "[EPIC 10] Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "labels": [
-        "epic",
-        "phase-1"
-      ],
-      "goal": "Prove mathematically and end-to-end that Phase 1 upholds zero double-bookings under 50-way concurrent load, zero ledger imbalance across all financial flows, and a clean mobile booking-to-QR-check-in journey.",
-      "body": "### Business & Engineering Goal\nProve mathematically and end-to-end that Phase 1 upholds zero double-bookings under 50-way concurrent load, zero ledger imbalance across all financial flows, and a clean mobile booking-to-QR-check-in journey.\n\n### User Stories\n- US-10.1: As a launch lead, I want automated 50-thread concurrency and global ledger invariant tests so we can onboard pilot venues with 100% confidence.\n- US-10.2: As a QA engineer, I want Playwright E2E tests covering booking, walk-in collision, cancellation, and QR check-in before every production deploy.\n\n### Atomic Tasks (4)\n- [ ] **[E10-T1] [QA] 50-Concurrent-Request Slot Race Condition Test Suite (Vitest)**\n- [ ] **[E10-T2] [QA] Global Double-Entry Ledger, Regulars & Zero-Fee Refund Invariant Suite**\n- [ ] **[E10-T3] [QA] Playwright E2E: Branded Booking (`/v/[slug]`) → Mocked UPI → QR Check-In**\n- [ ] **[E10-T4] [QA] Playwright E2E: Walk-In Collision, 100% Refund & Full Monorepo Gate**\n"
+      "goal": "Build the full cross-platform iOS & Android mobile app inside `apps/mobile/` using Expo, Expo Router, React Native Reanimated v3, and Gesture Handler—delivering the exact fluid animation quality from the attached Duet videos connected directly to the PlayOS India backend.",
+      "body": "### Business & Engineering Goal\nBuild the full cross-platform iOS & Android mobile app inside `apps/mobile/` using Expo, Expo Router, React Native Reanimated v3, and Gesture Handler—delivering the exact fluid animation quality from the attached Duet videos connected directly to the PlayOS India backend.\n\n### User Stories\n- US-16.1: As a mobile player on iOS or Android, I want a silky-smooth native app with fluid splash, aurora-morphing OTP login, haptic feedback, and 1-tap UPI booking.\n- US-16.2: As a mobile player, I want an offline-capable Digital Ticket Wallet with scannable QR codes, Open Games discovery, and push notifications.\n- US-16.3: As a venue receptionist on a phone or tablet, I want a native Staff Mode with instant camera QR check-in and 1-tap walk-in logging.\n\n### Atomic Tasks (4)\n- [ ] **[E16-T1] [Mobile/Infra] Initialize Expo React Native Workspace (`apps/mobile`), Expo Router, Reanimated v3 & Typed API Client**\n- [ ] **[E16-T2] [Mobile/Design/Motion] Native Splash, Aurora Morphing Auth & Signature OTP Petal-to-Badge Screen (Reanimated v3)**\n- [ ] **[E16-T3] [Mobile/UI/Motion] Native Tab App: Pan-India Discovery, Venue Booking, UPI Checkout & Open Games**\n- [ ] **[E16-T4] [Mobile/UI/Motion] Native Offline QR Ticket Wallet, Player Profile & Staff Camera QR Check-In Mode**\n"
     }
   ],
   "tasks": [
     {
-      "id": "E1-T1",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T1] [Infra] Scaffold Turborepo + pnpm Monorepo & GitHub Actions CI",
+      "id": "E11-T1",
+      "epicNumber": 11,
+      "milestone": "Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
+      "title": "[E11-T1] [DB/Infra] Commit Drizzle `meta/_journal.json`, Fix Seed Exit & Dev OTP Console Output",
       "labels": [
         "task",
-        "phase-0",
+        "v2-upgrade",
+        "db",
         "infra"
       ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nInitialize the root Turborepo monorepo using pnpm workspaces with strict boundary isolation between web UI, database, validators, payments, and shared UI packages. Reserve `apps/mobile/` for Phase 2 without installing Expo yet.\n\n### Technical & Design Specification\nConfigure `pnpm-workspace.yaml` for `apps/*` and `packages/*`. Initialize Next.js 14 (App Router, strict TypeScript) in `apps/web`. Define Turbo tasks: `build`, `dev`, `typecheck`, `lint`, `test`. Add `.github/workflows/ci.yml` running `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, and `pnpm test` on every PR.\n\n### Target File Paths\n- `package.json`\n- `pnpm-workspace.yaml`\n- `turbo.json`\n- `tsconfig.base.json`\n- `.github/workflows/ci.yml`\n- `apps/web/package.json`\n- `apps/mobile/.gitkeep`\n- `packages/db/package.json`\n- `packages/validators/package.json`\n- `packages/payments/package.json`\n- `packages/ui/package.json`\n\n### Acceptance Criteria\n- [ ] Single root `pnpm-lock.yaml` resolves all workspace dependencies cleanly.\n- [ ] `pnpm typecheck && pnpm lint` exits with code 0 across all packages.\n- [ ] CI workflow triggers on push and pull_request targeting `main`.\n\n### Automated Tests Required\nCI dry-run passes `pnpm typecheck && pnpm lint` with zero errors.\n\n### Dependencies\n`None`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish**\n\n### Description\nFix three live developer-experience bugs discovered during local testing: commit Drizzle's migration journal so `drizzle-kit migrate` never fails with missing `_journal.json`, close the Postgres pool cleanly at the end of seed scripts so they exit with code `0`, and print the 6-digit OTP in `ConsoleOtpProvider` strictly when `APP_ENV=development`.\n\n### UI Behaviour, Design & Motion Feel\nN/A (Developer ergonomics & backend runtime). Dev console logs `[ConsoleOtpProvider] Dispatched OTP to +91XXXX**XX | OTP: 123456 (TTL 300s)` strictly in non-production development mode.\n\n### Backend, API & DB Work\nAdd `packages/db/migrations/meta/_journal.json` synced with all `.sql` migrations. Ensure `seed-dev.ts` and `seed-prod-reference.ts` call `await closeDb()` in `finally` blocks. Keep `ConsoleOtpProvider` throwing an error if `APP_ENV=production` or `NODE_ENV=production`.\n\n### Target File Paths\n- `packages/db/migrations/meta/_journal.json`\n- `packages/db/src/seed-dev.ts`\n- `packages/db/src/seed-prod-reference.ts`\n- `apps/web/src/lib/auth/otp-provider.ts`\n\n### Acceptance Criteria\n- [ ] `pnpm db:migrate:dev` succeeds on a clean Supabase Dev DB with zero manual scripts.\n- [ ] `pnpm db:seed:dev` prints summary and exits cleanly with status `0` (does not hang).\n- [ ] Local dev OTP prints in terminal in `development` mode and remains blocked in `production`.\n\n### Automated Tests Required\nVitest tests verify `ConsoleOtpProvider` throws in production and logs OTP in development; migration journal test verifies every `.sql` file is indexed in `_journal.json`.\n\n### Dependencies\n`None`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E11-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E1-T2",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T2] [Infra/DB] Configure Strict Dev DB vs. Prod DB Environments & Safety Guards",
+      "id": "E11-T2",
+      "epicNumber": 11,
+      "milestone": "Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
+      "title": "[E11-T2] [DB/Backend] Add Venue Approval Workflow, Amenities & Reviews Schema (`0003_pan_india_approval_and_discovery.sql`)",
       "labels": [
         "task",
-        "phase-0",
-        "infra",
-        "db"
-      ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nEstablish strict separation between Development DB (Supabase Dev project + Upstash Dev Redis + Razorpay Test keys) and Production DB (Supabase Prod project + Upstash Prod Redis + Razorpay Live keys) with programmatic guards preventing dev seeds or destructive resets from ever running against Prod.\n\n### Technical & Design Specification\nValidate `APP_ENV` (`development | staging | production`), `DATABASE_URL`, `REDIS_URL`, and provider keys at startup using Zod. Implement `assertNonProductionDatabase()` guard inside `packages/db/src/env.ts` that aborts immediately if `APP_ENV === 'production'` or `NODE_ENV === 'production'` when any dev seed or test reset script is invoked. Add separate root scripts: `db:migrate:dev`, `db:migrate:prod`, `db:seed:dev`, and `db:seed:prod-ref` (reference config only).\n\n### Target File Paths\n- `.env.example`\n- `.env.development.example`\n- `.env.production.example`\n- `packages/db/src/env.ts`\n- `packages/db/src/client.ts`\n- `packages/db/src/__tests__/env-guard.test.ts`\n\n### Acceptance Criteria\n- [ ] App boots cleanly against Dev DB using `.env.development` and Prod DB using `.env.production` with zero hardcoded connection strings.\n- [ ] Running `db:seed:dev` with `APP_ENV=production` exits non-zero before executing any SQL.\n- [ ] All external service credentials (Supabase, Upstash, Razorpay, WhatsApp) are loaded exclusively from environment variables.\n\n### Automated Tests Required\nVitest unit tests verify `assertNonProductionDatabase()` throws in production mode and passes in development/test mode.\n\n### Dependencies\n`Depends on: E1-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E1-T3",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T3] [Docs] Commit Five Canonical `/docs/` Architecture & Engineering Specs",
-      "labels": [
-        "task",
-        "phase-0",
-        "docs"
-      ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nCommit the five reconciled engineering specification files into `/docs/` so Antigravity and human reviewers share one authoritative contract covering pan-India DB-driven design, Dev/Prod DB separation, and Phase 1 constraints.\n\n### Technical & Design Specification\nInclude exact monorepo rules, 10 local asset definitions, PostgreSQL + PostGIS schema (with DB-driven `serviceable_regions`, `sports_catalog`, and `platform_configs`), 14 REST endpoints, standardized error envelope, and Antigravity PR checklist.\n\n### Target File Paths\n- `docs/ARCHITECTURE.md`\n- `docs/ASSET_MANIFEST.md`\n- `docs/DATABASE_SCHEMA.md`\n- `docs/API_CONTRACTS.md`\n- `docs/AGENT_RULES.md`\n\n### Acceptance Criteria\n- [ ] All five Markdown specification files exist under `/docs/` on `main`.\n- [ ] Zero contradictory Redis lock keys, asset filenames, or SQL index names across docs.\n\n### Automated Tests Required\nMarkdown lint and repo verification pass cleanly.\n\n### Dependencies\n`Depends on: E1-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E1-T4",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T4] [Backend] Shared Zod Validators, Integer-Paise Guards & Error Envelope (`packages/validators`)",
-      "labels": [
-        "task",
-        "phase-0",
+        "v2-upgrade",
+        "db",
         "backend"
       ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nCreate the shared runtime validation layer for API payloads, query params, and DB guards without hardcoding dynamic business lists (cities, localities, sports, prices, or commission rates).\n\n### Technical & Design Specification\nExport system-level state enums (`UserRole`, `BookingStatus`, `BookingSource`, `LedgerAccountType`, `LedgerEntryType`, `SettlementStatus`), E.164 Indian phone validator (`/^\\+91[6-9]\\d{9}$/`), integer paise guards (`z.number().int().nonnegative()` and `positive()`), IST date (`YYYY-MM-DD`) and slot time (`HH:mm`), and standardized `{ error: { code, message, details? } }` envelope. Dynamic slugs (`sportSlug`, `citySlug`, `localitySlug`) are validated as clean URL slugs and checked against DB tables at runtime.\n\n### Target File Paths\n- `packages/validators/src/enums.ts`\n- `packages/validators/src/errors.ts`\n- `packages/validators/src/common.ts`\n- `packages/validators/src/index.ts`\n- `packages/validators/src/__tests__/common.test.ts`\n\n### Acceptance Criteria\n- [ ] Floating-point currency values (e.g., `450.5`), negative paise, and malformed phone numbers are rejected.\n- [ ] No city names, locality names, or venue prices are hardcoded in validator enums.\n\n### Automated Tests Required\nVitest suite covers valid/invalid paise, E.164 phones, IST dates, and error envelope serialization.\n\n### Dependencies\n`Depends on: E1-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish**\n\n### Description\nExtend `venues` with an admin-controlled approval lifecycle (`approval_status`: `pending_approval | approved | rejected | suspended`, `approval_notes`, `approved_by`, `approved_at`), venue amenities (`venue_amenities`), gallery images (`venue_images`), and verified post-booking `venue_reviews`.\n\n### UI Behaviour, Design & Motion Feel\nEnables public discovery to show only `approval_status = 'approved' AND is_active = true` venues, along with verified star ratings, review counts, and amenity chips (Floodlights, Parking, AC, Drinking Water, Washrooms, Equipment Rental).\n\n### Backend, API & DB Work\nCreate migration `0003_pan_india_approval_and_discovery.sql` and update `_journal.json`. Update `POST /api/venue-os/venues` so newly onboarded venues default to `approval_status = 'pending_approval'`. Update `GET /api/public/venues/[slug]` to return `404` for unapproved venues (unless previewed by owner/admin). Seed 5 Dev venues as `approved` with amenities and sample reviews.\n\n### Target File Paths\n- `packages/db/src/schema/venues.ts`\n- `packages/db/src/schema/reviews.ts`\n- `packages/db/migrations/0003_pan_india_approval_and_discovery.sql`\n- `packages/db/migrations/meta/_journal.json`\n- `packages/validators/src/admin.ts`\n\n### Acceptance Criteria\n- [ ] Newly onboarded venues start in `pending_approval` and are hidden from public `/v/[slug]` and discovery APIs until Admin approves them.\n- [ ] Existing seeded Dev venues are marked `approved` with amenities.\n- [ ] Migration applies cleanly to both Dev and Prod DB.\n\n### Automated Tests Required\nIntegration test verifies a `pending_approval` venue returns `404` publicly and `200` once approved by Admin.\n\n### Dependencies\n`Depends on: E11-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E11-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E1-T5",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T5] [DB] Core Drizzle Schema & PostGIS Migration (`0001_core_tables.sql`)",
+      "id": "E11-T3",
+      "epicNumber": 11,
+      "milestone": "Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
+      "title": "[E11-T3] [DB/Backend] Add Open Games Escrow, Match Chat, Elo Ratings, Passes & Tournaments Schema (`0004_social_play_and_moat.sql`)",
       "labels": [
         "task",
-        "phase-0",
-        "db"
+        "v2-upgrade",
+        "db",
+        "backend"
       ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nDefine all core PostgreSQL 16 + PostGIS tables in Drizzle ORM, including DB-driven reference tables (`cities`, `serviceable_localities`, `sports_catalog`, `platform_configs`) plus `users`, `venues`, `courts`, `pricing_rules`, `bookings`, and `venue_regulars` with the mathematical partial unique anti-double-booking index.\n\n### Technical & Design Specification\nEnable `postgis`. Store dynamic pan-India rollout data in `cities`, `serviceable_localities` (with PostGIS `boundary_polygon` / `center_point` and `is_active`), `sports_catalog` (`slug`, `display_name`, `fallback_asset_key`, `is_active`), and `platform_configs` (`key`, `value_json`, e.g., `marketplace_commission_bps`, `default_cancellation_cutoff_minutes`). Store all money columns as `BIGINT`/`INTEGER` paise. Enforce `CREATE UNIQUE INDEX unique_active_court_slot ON bookings (court_id, slot_date, start_time) WHERE status NOT IN ('cancelled', 'expired');`.\n\n### Target File Paths\n- `packages/db/drizzle.config.ts`\n- `packages/db/src/schema/reference.ts`\n- `packages/db/src/schema/users.ts`\n- `packages/db/src/schema/venues.ts`\n- `packages/db/src/schema/bookings.ts`\n- `packages/db/src/schema/index.ts`\n- `packages/db/migrations/0001_core_tables.sql`\n- `packages/db/src/__tests__/booking-uniqueness.test.ts`\n\n### Acceptance Criteria\n- [ ] Migration `0001_core_tables.sql` applies cleanly on both Dev DB and Prod DB.\n- [ ] Inserting two active bookings for the same `(court_id, slot_date, start_time)` fails with PostgreSQL error `23505`.\n- [ ] Re-booking a slot whose previous row is `cancelled` or `expired` succeeds.\n\n### Automated Tests Required\nIntegration test against Dev/Test PostgreSQL verifies partial unique index enforcement and foreign-key integrity.\n\n### Dependencies\n`Depends on: E1-T2, E1-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish**\n\n### Description\nAdd all database tables needed for competitor parity and PlayOS's anti-scam moat: `open_games`, `open_game_participants`, `match_chat_messages`, `sub_radar_alerts`, `player_wallets`, `player_elo_ratings`, `match_results`, `passes_catalog`, `user_passes`, `tournaments`, and `tournament_registrations`.\n\n### UI Behaviour, Design & Motion Feel\nPowers Open Games Lobby, Escrow Split-Pay status chips, Match Chat, Emergency Sub Radar, Verified Elo Badges, Off-Peak Passes, and Tournament Brackets without any hardcoded data.\n\n### Backend, API & DB Work\nAll monetary columns (`per_player_paise`, `escrow_amount_paise`, `wallet_balance_paise`, `pass_price_paise`, `entry_fee_paise`) MUST be strict integer paise (`> 0` or `>= 0` CHECK constraints). Link `open_games.booking_id` to a confirmed `bookings.id` (Verified Host Model). Link `player_wallets` transactions into `ledger_entries`.\n\n### Target File Paths\n- `packages/db/src/schema/open-games.ts`\n- `packages/db/src/schema/elo.ts`\n- `packages/db/src/schema/passes.ts`\n- `packages/db/src/schema/tournaments.ts`\n- `packages/db/migrations/0004_social_play_and_moat.sql`\n- `packages/db/migrations/meta/_journal.json`\n\n### Acceptance Criteria\n- [ ] Migration `0004_social_play_and_moat.sql` applies cleanly with zero `FLOAT`/`DECIMAL` money columns.\n- [ ] Foreign keys enforce that every `open_game` is tied to a real confirmed `booking_id`.\n\n### Automated Tests Required\nSchema migration & constraint tests pass on PostgreSQL.\n\n### Dependencies\n`Depends on: E11-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E11-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E1-T6",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T6] [DB] Immutable Double-Entry Ledger, Settlements, Webhooks & Notifications (`0002_ledger_and_ops.sql`)",
+      "id": "E11-T4",
+      "epicNumber": 11,
+      "milestone": "Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish",
+      "title": "[E11-T4] [QA] Complete Remaining Epic 10 Verification Gates (`E10-T2`, `E10-T3`, `E10-T4`)",
       "labels": [
         "task",
-        "phase-0",
-        "db"
+        "v2-upgrade",
+        "qa"
       ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nCreate the append-only double-entry financial ledger (`ledger_accounts`, `ledger_entries`), `venue_settlements`, `webhook_events`, and `notification_logs` tables with database-level immutability triggers.\n\n### Technical & Design Specification\nEnforce `CHECK (amount_paise > 0)`, unique `idempotency_key`, and `transaction_group_id` on `ledger_entries`. Add PostgreSQL trigger rejecting `UPDATE` and `DELETE` on `ledger_entries`. Add `UNIQUE NULLS NOT DISTINCT (venue_id, account_type)` on `ledger_accounts` and unique `event_key` on `webhook_events`.\n\n### Target File Paths\n- `packages/db/src/schema/ledger.ts`\n- `packages/db/src/schema/webhooks.ts`\n- `packages/db/src/schema/notifications.ts`\n- `packages/db/migrations/0002_ledger_and_ops.sql`\n- `packages/db/src/__tests__/ledger-immutability.test.ts`\n\n### Acceptance Criteria\n- [ ] `UPDATE` and `DELETE` statements on `ledger_entries` are rejected by PostgreSQL.\n- [ ] `amount_paise <= 0` fails the `CHECK` constraint and duplicate `idempotency_key` fails with `23505`.\n\n### Automated Tests Required\nIntegration test verifies append-only immutability, positive-amount check, and idempotency uniqueness.\n\n### Dependencies\n`Depends on: E1-T5`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T6` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 11: Pan-India DB Foundation, Venue Approval Workflow & Dev Polish**\n\n### Description\nFinish and merge the remaining open Epic 10 QA issues (`#58`, `#59`, `#60`, `#10`) so the entire Phase 1 concurrency, ledger balance, and Playwright E2E baseline is 100% green before V2 UI/Mobile work.\n\n### UI Behaviour, Design & Motion Feel\nPlaywright runs on mobile viewport (`390x844`) verifying real rendered screens, zero console errors, and zero external image requests.\n\n### Backend, API & DB Work\nGlobal ledger invariant suite asserts `SUM(debit_paise) - SUM(credit_paise) === 0` across bookings, duplicate webhooks, 100% refunds, and T+1 settlements.\n\n### Target File Paths\n- `packages/payments/src/__tests__/ledger-invariants.test.ts`\n- `apps/web/playwright.config.ts`\n- `apps/web/e2e/direct-booking-to-checkin.spec.ts`\n- `apps/web/e2e/walkin-and-cancellation.spec.ts`\n\n### Acceptance Criteria\n- [ ] Issues `#58`, `#59`, `#60`, and `#10` are closed with passing CI.\n- [ ] `pnpm typecheck && pnpm lint && pnpm test && pnpm --filter @playos/web test:e2e` exits `0`.\n\n### Automated Tests Required\nAll Vitest + Playwright suites pass cleanly in CI.\n\n### Dependencies\n`Depends on: E11-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E11-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E1-T7",
-      "epicNumber": 1,
-      "milestone": "Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema",
-      "title": "[E1-T7] [DB] Separate Prod Reference Seed & Dev West Hyderabad Sample Seed Scripts",
+      "id": "E12-T1",
+      "epicNumber": 12,
+      "milestone": "Epic 12: Pan-India Platform Admin Control Panel (`/admin`)",
+      "title": "[E12-T1] [Backend/Admin] Admin APIs: Pan-India Cities, Localities & Sports Catalog CRUD (`/api/admin/regions`, `/api/admin/sports`)",
       "labels": [
         "task",
-        "phase-0",
-        "db"
+        "v2-upgrade",
+        "backend",
+        "admin"
       ],
-      "body": "### Parent Epic\n**Epic 1: Monorepo Foundation, Dev/Prod DB Separation, Docs & Schema**\n\n### Description\nSplit seeding into (1) an idempotent Prod-safe reference seed (initial launch city Hyderabad, 5 active West Hyderabad localities, 3 active sports, platform config rows, and platform ledger accounts) and (2) a Dev-only sample seed populating 5 realistic West Hyderabad venues and 17 courts.\n\n### Technical & Design Specification\n`seed-prod-reference.ts` safely upserts initial `cities`, `serviceable_localities` (Gachibowli, Kondapur, Kokapet, Manikonda, Narsingi), `sports_catalog` (badminton, pickleball, box_cricket), `platform_configs` (`marketplace_commission_bps = 800`, `default_hold_ttl_seconds = 300`), and platform `ledger_accounts`. `seed-dev.ts` calls `assertNonProductionDatabase()` first, then idempotently inserts the 5 sample West Hyderabad venues, 17 courts, and 06:00–23:00 pricing rules. `spatial.ts` validates coordinates dynamically against active `serviceable_localities` rows in the DB (never a hardcoded bounding box).\n\n### Target File Paths\n- `packages/db/src/seed-prod-reference.ts`\n- `packages/db/src/seed-dev.ts`\n- `packages/db/src/spatial.ts`\n- `packages/db/src/__tests__/seed-and-spatial.test.ts`\n\n### Acceptance Criteria\n- [ ] Running `seed-prod-reference.ts` twice is idempotent and inserts zero fake venues or fake users.\n- [ ] Running `seed-dev.ts` twice on Dev DB produces exactly 5 venues and 17 courts with zero duplicates, and aborts if pointed at Prod DB.\n- [ ] Adding a new city/locality row in DB immediately enables spatial validation for that region with zero code changes.\n\n### Automated Tests Required\nTests verify idempotency, Prod-DB safety guard on dev seed, and DB-driven PostGIS locality lookup.\n\n### Dependencies\n`Depends on: E1-T6`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E1-T7` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 12: Pan-India Platform Admin Control Panel (`/admin`)**\n\n### Description\nBuild admin-only REST endpoints to create, update, and activate/deactivate any Indian city, PostGIS locality (name, slug, lat, lng, serviceRadiusMeters), and sport in `sports_catalog`.\n\n### UI Behaviour, Design & Motion Feel\nPowers instant toggle switches and 'Launch New City / Area' modals in `/admin/regions` and `/admin/sports`.\n\n### Backend, API & DB Work\nEnforce `requireRole(['admin'])` (`403` for `player`, `venue_staff`, `venue_owner`). Validate slugs, coordinates (`lat` 6–38, `lng` 68–98 for India), and positive `serviceRadiusMeters`. Persist PostGIS `ST_SetSRID(ST_MakePoint(lng, lat), 4326)`.\n\n### Target File Paths\n- `apps/web/src/app/api/admin/cities/route.ts`\n- `apps/web/src/app/api/admin/localities/route.ts`\n- `apps/web/src/app/api/admin/sports/route.ts`\n- `apps/web/src/app/api/admin/__tests__/regions.test.ts`\n\n### Acceptance Criteria\n- [ ] Admin can launch Bengaluru / Mumbai / Delhi / Visakhapatnam + localities via API and they immediately appear in `GET /api/public/config`.\n- [ ] Deactivating a locality immediately hides it from new onboarding without deleting historical data.\n- [ ] Non-admin roles receive `403`.\n\n### Automated Tests Required\nIntegration tests verify full CRUD, RBAC enforcement, and immediate reflection in `/api/public/config`.\n\n### Dependencies\n`Depends on: E11-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E12-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E2-T1",
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[E2-T1] [Design] Generate Hero & Sport Category WebP Assets (4 Local Assets)",
+      "id": "E12-T2",
+      "epicNumber": 12,
+      "milestone": "Epic 12: Pan-India Platform Admin Control Panel (`/admin`)",
+      "title": "[E12-T2] [Backend/Admin] Admin APIs: Venue Approval Queue (`Approve` / `Reject` / `Suspend`) & Platform Configs",
       "labels": [
         "task",
-        "phase-0",
-        "design"
+        "v2-upgrade",
+        "backend",
+        "admin"
       ],
-      "body": "### Parent Epic\n**Epic 2: Antigravity Visual Asset Pack & Design System**\n\n### Description\nGenerate the landing hero banner and three sport category cover visuals locally via Antigravity following the exact architectural lighting and dark-slate/emerald palette guidelines.\n\n### Technical & Design Specification\nHero: 1920x1080 (16:9) WebP, upscale indoor sports facility at evening, wooden badminton courts + floodlit turf visible through glass, dark slate + emerald LED accents, no humans. Sports: 800x600 (4:3) WebP for badminton, pickleball, and box cricket. Zero external URLs.\n\n### Target File Paths\n- `apps/web/public/images/hero/hyderabad-sports-hero.webp`\n- `apps/web/public/images/sports/badminton.webp`\n- `apps/web/public/images/sports/pickleball.webp`\n- `apps/web/public/images/sports/box-cricket.webp`\n\n### Acceptance Criteria\n- [ ] All 4 WebP files exist at exact paths with valid WebP headers and matching aspect ratios.\n- [ ] Each file is optimized for mobile web delivery (< 250 KB).\n\n### Automated Tests Required\nAsset dimensions and file existence validated by automated check.\n\n### Dependencies\n`Depends on: E1-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E2-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 12: Pan-India Platform Admin Control Panel (`/admin`)**\n\n### Description\nBuild admin endpoints to list venues by `approval_status`, approve/reject/suspend a venue with audit notes, update `platform_configs` (commission bps, hold TTL, cancellation cutoff, Show-Up Guarantee credit), and promote/demote user roles (`player`, `venue_owner`, `venue_staff`, `admin`).\n\n### UI Behaviour, Design & Motion Feel\nPowers the `/admin/venues` Approval Queue cards, `/admin/settings` live config form, and `/admin/users` role manager.\n\n### Backend, API & DB Work\n`POST /api/admin/venues/[id]/decision` accepts `{ decision: 'approved' | 'rejected' | 'suspended', notes? }`, records `approved_by` and `approved_at`, and sends a notification to the venue owner. `PATCH /api/admin/configs` validates integer bounds (e.g., `marketplace_commission_bps` 0–3000).\n\n### Target File Paths\n- `apps/web/src/app/api/admin/venues/route.ts`\n- `apps/web/src/app/api/admin/venues/[id]/decision/route.ts`\n- `apps/web/src/app/api/admin/configs/route.ts`\n- `apps/web/src/app/api/admin/users/route.ts`\n- `apps/web/src/app/api/admin/__tests__/approval.test.ts`\n\n### Acceptance Criteria\n- [ ] Approving a `pending_approval` venue immediately makes `/v/[slug]` and discovery listing return `200`.\n- [ ] Rejecting a venue stores `approval_notes` and keeps it hidden from players.\n- [ ] Updating `platform_configs` updates live fee/TTL calculations without server restart.\n\n### Automated Tests Required\nIntegration tests cover approval lifecycle, rejection notes, config validation, and RBAC.\n\n### Dependencies\n`Depends on: E12-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E12-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E2-T2",
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[E2-T2] [Design] Generate Venue Fallbacks, Empty States & WhatsApp OG Banner (6 Local Assets)",
+      "id": "E12-T3",
+      "epicNumber": 12,
+      "milestone": "Epic 12: Pan-India Platform Admin Control Panel (`/admin`)",
+      "title": "[E12-T3] [UI/Design/Admin/Motion] Admin Control Panel Shell (`/admin`) & Venue Approval Queue UI",
       "labels": [
         "task",
-        "phase-0",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 2: Antigravity Visual Asset Pack & Design System**\n\n### Description\nGenerate default venue card fallbacks, empty-state/confirmation badge illustrations, and the high-contrast WhatsApp OpenGraph share card locally.\n\n### Technical & Design Specification\nFallbacks: 1200x800 (3:2) WebP per sport. Empty states: 600x600 (1:1) WebP dark slate + emerald minimalist 3D vector illustrations. OG Card: 1200x630 (1.91:1) PNG for universal WhatsApp link unfurl compatibility.\n\n### Target File Paths\n- `apps/web/public/images/fallbacks/venue-badminton-default.webp`\n- `apps/web/public/images/fallbacks/venue-pickleball-default.webp`\n- `apps/web/public/images/fallbacks/venue-cricket-default.webp`\n- `apps/web/public/images/empty-states/no-bookings.webp`\n- `apps/web/public/images/empty-states/slot-confirmed-badge.webp`\n- `apps/web/public/images/og/whatsapp-venue-share.png`\n\n### Acceptance Criteria\n- [ ] All 6 files exist at exact paths (5 WebP + 1 PNG) with exact dimensions.\n- [ ] Zero external image links or watermarks.\n\n### Automated Tests Required\nAutomated check verifies image headers and dimensions.\n\n### Dependencies\n`Depends on: E1-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E2-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E2-T3",
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[E2-T3] [Design/UI] Strongly Typed `APP_ASSETS` Registry & Zero-External-URL Build Guard",
-      "labels": [
-        "task",
-        "phase-0",
+        "v2-upgrade",
+        "ui",
         "design",
-        "ui"
+        "admin",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 2: Antigravity Visual Asset Pack & Design System**\n\n### Description\nCreate the strongly typed asset registry mapping DB `fallback_asset_key` values to local `/images/...` paths and add a CI build guard banning external stock URLs.\n\n### Technical & Design Specification\nExport `APP_ASSETS` and `resolveAssetByKey(assetKey: string)` with safe fallback so DB-driven `sports_catalog.fallback_asset_key` resolves cleanly without hardcoding sport lists in UI code. Add a Vitest scanner that fails if any registered file is missing on disk or if any `unsplash.com`, `pexels.com`, `pixabay.com`, `freepik.com`, or `placeholder.com` URL exists in source code.\n\n### Target File Paths\n- `packages/ui/src/assets.ts`\n- `packages/ui/src/__tests__/assets.test.ts`\n\n### Acceptance Criteria\n- [ ] Every path in `APP_ASSETS` exists on disk under `apps/web/public/`.\n- [ ] Introducing an external stock URL in `apps/web` or `packages/ui` causes `pnpm test` to fail.\n\n### Automated Tests Required\nVitest asset integrity & external-URL scanner passes.\n\n### Dependencies\n`Depends on: E2-T1, E2-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E2-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 12: Pan-India Platform Admin Control Panel (`/admin`)**\n\n### Description\nBuild the sleek Deep Slate + Electric Emerald Platform Admin Command Center with live KPIs (Active Cities, Live Venues, Pending Approvals, Today's GMV, Ledger Variance `₹0.00`) and the interactive Venue Approval Queue.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Animated dark aurora header band, floating curved KPI cards with staggered spring entry (`35ms`), segmented filter pills (`Pending Review`, `Approved`, `Rejected`, `Suspended`) with animated sliding indicator (`layoutId`). Each pending venue card shows locality, court count, UPI ID, owner phone, and tactile Emerald `Approve` + Coral `Reject` (with reason modal) buttons with smooth exit animation on decision.\n\n### Backend, API & DB Work\nProtected strictly by `admin` role in middleware + server layout. Calls `GET /api/admin/venues` and `POST /api/admin/venues/[id]/decision`.\n\n### Target File Paths\n- `apps/web/src/app/admin/layout.tsx`\n- `apps/web/src/app/admin/page.tsx`\n- `apps/web/src/app/admin/venues/page.tsx`\n- `apps/web/src/components/admin/AdminNav.tsx`\n- `apps/web/src/components/admin/VenueApprovalQueue.tsx`\n\n### Acceptance Criteria\n- [ ] Non-admin users visiting `/admin` are redirected cleanly with zero data leak.\n- [ ] Clicking `Approve` transitions the venue smoothly out of `Pending Review` into `Approved` and updates KPI counts.\n\n### Automated Tests Required\nComponent + route tests verify RBAC redirect, tab filtering, and approve/reject mutations.\n\n### Dependencies\n`Depends on: E12-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E12-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E2-T4",
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[E2-T4] [Design/UI] Tailwind Design Tokens, Inter Typography & INR Paise Formatter",
+      "id": "E12-T4",
+      "epicNumber": 12,
+      "milestone": "Epic 12: Pan-India Platform Admin Control Panel (`/admin`)",
+      "title": "[E12-T4] [UI/Design/Admin/Motion] Admin Pan-India City/Locality Launch Manager, Sports & Config UI (`/admin/regions`, `/admin/settings`)",
       "labels": [
         "task",
-        "phase-0",
+        "v2-upgrade",
+        "ui",
         "design",
-        "ui"
+        "admin",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 2: Antigravity Visual Asset Pack & Design System**\n\n### Description\nConfigure the canonical visual design system (Deep Slate `#0F172A`, Electric Emerald `#059669`, Warning Amber `#D97706`, `Inter` font with tabular numerals) and pure integer-paise-to-INR formatting utilities.\n\n### Technical & Design Specification\nDefine semantic CSS variables for surfaces, borders, text (WCAG >= 4.5:1 contrast), and slot states (`available`, `held`, `booked`, `checked-in`). Implement `formatInrFromPaise(paise: number)` using integer division/modulo only (zero floating-point currency math).\n\n### Target File Paths\n- `packages/ui/tailwind.config.ts`\n- `packages/ui/src/styles/globals.css`\n- `packages/ui/src/utils/currency.ts`\n- `apps/web/tailwind.config.ts`\n- `apps/web/src/app/layout.tsx`\n\n### Acceptance Criteria\n- [ ] `formatInrFromPaise(45000)` returns `'₹450.00'` and `formatInrFromPaise(120050)` returns `'₹1,200.50'`.\n- [ ] `Inter` loads via `next/font/google` with zero layout shift.\n\n### Automated Tests Required\nVitest unit tests verify integer paise formatting edge cases (`0`, `50`, `45000`, `1250000`).\n\n### Dependencies\n`Depends on: E2-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E2-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 12: Pan-India Platform Admin Control Panel (`/admin`)**\n\n### Description\nBuild the Admin UI to launch any Indian city & locality live, add/toggle sports, manage user roles, and tune platform business configs.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: City accordion cards with animated live/paused toggle switches (Emerald pulse dot when live), `+ Launch New City` and `+ Add Locality` bottom-sheet/dialog forms with coordinate inputs, and a clean Settings grid for Commission %, Hold TTL, Cancellation Cutoff, and Show-Up Guarantee credit (`₹150`).\n\n### Backend, API & DB Work\nWires directly to `/api/admin/cities`, `/api/admin/localities`, `/api/admin/sports`, `/api/admin/configs`, and `/api/admin/users`.\n\n### Target File Paths\n- `apps/web/src/app/admin/regions/page.tsx`\n- `apps/web/src/app/admin/settings/page.tsx`\n- `apps/web/src/components/admin/RegionLaunchManager.tsx`\n- `apps/web/src/components/admin/PlatformConfigEditor.tsx`\n\n### Acceptance Criteria\n- [ ] Admin can add a new city (e.g., `Bengaluru` -> `Indiranagar`) in under 15 seconds and see it immediately appear in the public city selector.\n- [ ] Toggling a city or sport off updates DB and UI optimistically with rollback on error.\n\n### Automated Tests Required\nComponent tests verify city/locality creation, toggle persistence, and config validation.\n\n### Dependencies\n`Depends on: E12-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E12-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E2-T5",
-      "epicNumber": 2,
-      "milestone": "Epic 2: Antigravity Visual Asset Pack & Design System",
-      "title": "[E2-T5] [UI/Design] Core Accessible shadcn/ui Primitives (`packages/ui`)",
+      "id": "E13-T1",
+      "epicNumber": 13,
+      "milestone": "Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign",
+      "title": "[E13-T1] [UI/Design/Motion] Install `framer-motion` & Build Signature Motion Primitives (`AuroraHeader`, `AnimatedOtpFlow`, `SpringSheet`)",
       "labels": [
         "task",
-        "phase-0",
+        "v2-upgrade",
         "ui",
-        "design"
+        "design",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 2: Antigravity Visual Asset Pack & Design System**\n\n### Description\nBuild reusable, accessible Radix UI + Tailwind primitives tailored for mobile-first slot grids, bottom-sheet checkouts, and dense Venue OS dashboards.\n\n### Technical & Design Specification\nInclude minimum `44px` mobile touch targets, keyboard navigation, focus-visible rings, and semantic `Badge` variants (`available`, `held`, `booked`, `verified`).\n\n### Target File Paths\n- `packages/ui/src/components/button.tsx`\n- `packages/ui/src/components/card.tsx`\n- `packages/ui/src/components/badge.tsx`\n- `packages/ui/src/components/dialog.tsx`\n- `packages/ui/src/components/sheet.tsx`\n- `packages/ui/src/components/input.tsx`\n- `packages/ui/src/components/select.tsx`\n- `packages/ui/src/components/toast.tsx`\n- `packages/ui/src/index.ts`\n\n### Acceptance Criteria\n- [ ] All primitives compile cleanly with strict TypeScript and export from `@repo/ui`.\n- [ ] `Sheet` supports bottom slide-up drawer on mobile viewports.\n\n### Automated Tests Required\nTesting Library smoke tests confirm accessible roles and variant rendering.\n\n### Dependencies\n`Depends on: E2-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E2-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign**\n\n### Description\nBuild the shared motion component library implementing the exact visual choreography from `docs/DESIGN_MOTION_SPEC.md` and the reference videos.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: 1) `AuroraHeader`: full-bleed dark slate + drifting emerald/cyan/indigo gradient mesh with curved overlapping bottom sheet (`28px` radius) that smoothly morphs height/hue on mode switch. 2) `AnimatedOtpFlow`: 6 staggered wave-entry OTP boxes -> odometer digit flip on keystroke -> on 6th digit, boxes physically morph (`layoutId`) into 6 orbiting rounded pill petals (`Checking your code`) -> on error, snap back with 3-cycle damped horizontal shake + red pulse (`Let's try again`) -> on success, petals converge and bloom into a scalloped Emerald verified badge with animated SVG checkmark draw (`You're verified!`). Respects `prefers-reduced-motion`.\n\n### Backend, API & DB Work\nPure client UI primitives accepting async `onVerify(code): Promise<boolean>` callback so both `/login` and `CheckoutDrawer` reuse identical choreography.\n\n### Target File Paths\n- `packages/ui/package.json`\n- `packages/ui/src/motion/presets.ts`\n- `packages/ui/src/motion/AuroraHeader.tsx`\n- `packages/ui/src/motion/AnimatedOtpFlow.tsx`\n- `packages/ui/src/motion/SpringSheet.tsx`\n- `packages/ui/src/motion/__tests__/animated-otp.test.tsx`\n\n### Acceptance Criteria\n- [ ] Login page (`/login`) and inline checkout OTP both use `AnimatedOtpFlow`.\n- [ ] Wrong OTP triggers horizontal shake + error subtitle; valid OTP plays orbiting-petal -> starburst verified badge transition smoothly at 60fps.\n\n### Automated Tests Required\nVitest + Testing Library verifies idle -> checking -> error-reset and idle -> checking -> verified state transitions.\n\n### Dependencies\n`Depends on: E11-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E13-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E3-T1",
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[E3-T1] [Backend] OTP Provider Abstraction, Redis Rate Limiter & Session Token Service",
+      "id": "E13-T2",
+      "epicNumber": 13,
+      "milestone": "Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign",
+      "title": "[E13-T2] [Backend] Public Pan-India Discovery & Player Bookings APIs (`GET /api/public/venues`, `GET /api/bookings/me`)",
       "labels": [
         "task",
-        "phase-1",
+        "v2-upgrade",
         "backend"
       ],
-      "body": "### Parent Epic\n**Epic 3: Phone OTP Authentication & Role-Based Access Control**\n\n### Description\nBuild the pluggable `OtpProvider` interface (Console mock for Dev/Test, SMS/WhatsApp provider for Prod), Redis OTP storage with rate limiting, and signed HTTP-only session cookies.\n\n### Technical & Design Specification\nStore SHA-256 hashed 6-digit OTPs in Redis (`otp:{phone}`, TTL from `platform_configs` or default 300s). Enforce sliding-window rate limit (`429 TOO_MANY_REQUESTS` after 3 requests in 10 minutes). Sign HTTP-only, `Secure`, `SameSite=Lax` cookies with `SESSION_SECRET` env var.\n\n### Target File Paths\n- `packages/validators/src/auth.ts`\n- `apps/web/src/lib/auth/otp-provider.ts`\n- `apps/web/src/lib/auth/session.ts`\n- `apps/web/src/lib/auth/__tests__/otp-provider.test.ts`\n\n### Acceptance Criteria\n- [ ] 4th OTP send within 10 minutes returns `429`.\n- [ ] Expired or mismatched OTP fails verification cleanly.\n\n### Automated Tests Required\nVitest tests cover OTP hashing, TTL expiration, rate-limit `429`, and cookie signing/verification.\n\n### Dependencies\n`Depends on: E1-T4, E1-T5`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E3-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign**\n\n### Description\nBuild the pan-India venue discovery search API (filtering strictly Admin-approved venues by city, locality, sport, maxPricePaise, amenity, search query, and optional lat/lng PostGIS distance sort) plus `GET /api/bookings/me` for the player's ticket wallet and verified post-check-in review submission.\n\n### UI Behaviour, Design & Motion Feel\nFeeds the Home discovery grid, starting-price chips, distance badges (`1.8 km away`), rating stars, and `/my-bookings` upcoming/past/cancelled tabs.\n\n### Backend, API & DB Work\n`GET /api/public/venues` filters `approval_status = 'approved' AND is_active = true`, joins `sports_catalog`, `serviceable_localities`, min `pricing_rules.price_paise`, `venue_amenities`, and avg rating from `venue_reviews`. `POST /api/public/venues/[slug]/reviews` requires a `checked_in` booking at that venue (verified player reviews only).\n\n### Target File Paths\n- `apps/web/src/app/api/public/venues/route.ts`\n- `apps/web/src/app/api/bookings/me/route.ts`\n- `apps/web/src/app/api/public/venues/[slug]/reviews/route.ts`\n- `apps/web/src/app/api/public/venues/__tests__/discovery.test.ts`\n\n### Acceptance Criteria\n- [ ] Discovery API never leaks `pending_approval` or `rejected` venues.\n- [ ] Supports filtering by any Admin-enabled city, locality, sport, amenity, and price range from DB.\n- [ ] `GET /api/bookings/me` returns only the authenticated player's bookings sorted by date.\n\n### Automated Tests Required\nIntegration tests verify approval filtering, PostGIS distance ordering, and verified-only review guard.\n\n### Dependencies\n`Depends on: E11-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E13-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E3-T2",
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[E3-T2] [Backend] Auth API Route Handlers (`otp/send`, `otp/verify`, `logout`)",
+      "id": "E13-T3",
+      "epicNumber": 13,
+      "milestone": "Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign",
+      "title": "[E13-T3] [UI/Design/Motion] Build Complete Consumer Home & Pan-India Discovery App (`/`) + Unified App Shell",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 3: Phone OTP Authentication & Role-Based Access Control**\n\n### Description\nImplement the REST endpoints for requesting an OTP, verifying the OTP to upsert the user in PostgreSQL and issue a session cookie, and logging out.\n\n### Technical & Design Specification\n`POST /api/auth/otp/send` accepts `{ phone }` -> `{ success: true, message }`. `POST /api/auth/otp/verify` accepts `{ phone, otp }`, upserts `users` row (default role `player`), sets HTTP-only cookie, returns `{ success: true, user: UserDTO }`. Return standardized error envelope on `400`, `401`, `429`.\n\n### Target File Paths\n- `apps/web/src/app/api/auth/otp/send/route.ts`\n- `apps/web/src/app/api/auth/otp/verify/route.ts`\n- `apps/web/src/app/api/auth/logout/route.ts`\n- `apps/web/src/app/api/auth/__tests__/auth-routes.test.ts`\n\n### Acceptance Criteria\n- [ ] First-time phone numbers auto-create a `player` record in PostgreSQL.\n- [ ] Returning users preserve their existing DB role (`venue_owner`, `venue_staff`, `admin`).\n- [ ] Invalid OTP returns `401` with standardized error envelope.\n\n### Automated Tests Required\nIntegration tests verify DB upsert, cookie attributes (`HttpOnly`, `SameSite=Lax`), and error codes.\n\n### Dependencies\n`Depends on: E3-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E3-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E3-T3",
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[E3-T3] [Backend] Next.js RBAC Middleware & Venue Ownership Authorization Guards",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 3: Phone OTP Authentication & Role-Based Access Control**\n\n### Description\nEnforce route-level and API-level Role-Based Access Control across `player`, `venue_staff`, `venue_owner`, and `admin` roles, including per-venue ownership checks from the DB.\n\n### Technical & Design Specification\nPublic routes: `/v/[slug]`, `/api/public/*`, `/api/auth/*`, `/api/webhooks/razorpay`. Protected routes: `/dashboard/*` and `/api/venue-os/*`. `venue_staff` allowed only on assigned venue's desk grid, walk-ins, and check-in; `venue_owner`/`admin` required for venue onboarding, courts, pricing rules, and settlements.\n\n### Target File Paths\n- `apps/web/src/middleware.ts`\n- `apps/web/src/lib/auth/rbac.ts`\n- `apps/web/src/lib/auth/__tests__/rbac.test.ts`\n\n### Acceptance Criteria\n- [ ] Unauthenticated requests to `/api/venue-os/*` return `401`.\n- [ ] `player` receives `403` on all `/api/venue-os/*` routes.\n- [ ] `venue_staff` receives `403` on pricing and settlements, `200` on grid/check-in.\n\n### Automated Tests Required\nUnit tests cover all 4 roles across public, staff, and owner endpoints.\n\n### Dependencies\n`Depends on: E3-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E3-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E3-T4",
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[E3-T4] [UI/Design] Venue OS Login Page (`/login`) with `+91` Phone & 6-Digit OTP UI",
-      "labels": [
-        "task",
-        "phase-1",
+        "v2-upgrade",
         "ui",
-        "design"
+        "design",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 3: Phone OTP Authentication & Role-Based Access Control**\n\n### Description\nBuild the mobile-responsive login page for venue owners and front-desk staff using `+91` phone input and auto-advancing 6-digit OTP boxes.\n\n### Technical & Design Specification\nDesign: Deep Slate (`#0F172A`) centered card on soft slate background, fixed `+91` prefix, `inputMode='numeric'` 10-digit phone input, 6 segmented OTP inputs supporting SMS autofill (`autocomplete='one-time-code'`), 30-second resend timer, and clear error banners for `401`/`429`. Redirects authenticated staff/owners to `/dashboard/grid`.\n\n### Target File Paths\n- `apps/web/src/app/login/page.tsx`\n- `apps/web/src/components/auth/PhoneOtpForm.tsx`\n\n### Acceptance Criteria\n- [ ] Users can paste a 6-digit OTP and auto-submit.\n- [ ] Resend button disables for 30 seconds after send and shows live countdown.\n- [ ] API `401` and `429` messages display cleanly inline.\n\n### Automated Tests Required\nComponent tests verify phone validation, OTP paste, countdown timer, and error state.\n\n### Dependencies\n`Depends on: E2-T5, E3-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E3-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign**\n\n### Description\nReplace the 7-line `/` stub with a flagship, animated consumer sports discovery experience and unified navigation connecting Home (`/`), Open Games (`/games`), My Bookings (`/my-bookings`), Venue OS (`/dashboard/grid`), and Admin (`/admin`).\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Top `AuroraHeader` with animated City/Locality selector pill (loaded from DB `/api/public/config`), glassmorphic search bar, horizontal Sport Category cards (local `APP_ASSETS.sports.*` with tactile scale press), filter chips (Amenities, Price, Near Me), and staggered spring-animated `VenueDiscoveryCard` grid showing local 3:2 venue imagery, star rating, locality, starting price (`From ₹450/hr`), `0% Direct Fee` badge, and 1-tap `Book Now` CTA. Sticky mobile bottom navigation bar (`Explore`, `Play`, `Bookings`, `Profile/Partner`).\n\n### Backend, API & DB Work\nServer Component fetches initial active regions, sports, and approved venues from PostgreSQL; client handles live filtering against `GET /api/public/venues`.\n\n### Target File Paths\n- `apps/web/src/app/page.tsx`\n- `apps/web/src/components/home/DiscoveryHomeClient.tsx`\n- `apps/web/src/components/home/VenueDiscoveryCard.tsx`\n- `apps/web/src/components/navigation/AppHeader.tsx`\n- `apps/web/src/components/navigation/MobileBottomNav.tsx`\n\n### Acceptance Criteria\n- [ ] `/` renders a complete, visually polished discovery experience with zero placeholder text.\n- [ ] Switching cities/localities/sports updates the venue grid smoothly with zero hardcoded lists.\n- [ ] Navigation provides 1-tap access to `/my-bookings`, `/login`, `/dashboard/grid` (for owners/staff), and `/admin` (for admins).\n\n### Automated Tests Required\nComponent + SSR tests verify zero hardcoded venues/cities, filter requests, and role-aware nav links.\n\n### Dependencies\n`Depends on: E13-T1, E13-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E13-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E3-T5",
-      "epicNumber": 3,
-      "milestone": "Epic 3: Phone OTP Authentication & Role-Based Access Control",
-      "title": "[E3-T5] [UI/Design] Inline Mobile OTP Quick-Login Widget (For Checkout Drawer)",
+      "id": "E13-T4",
+      "epicNumber": 13,
+      "milestone": "Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign",
+      "title": "[E13-T4] [UI/Design/Motion] Upgrade `/login`, `/v/[slug]`, `/my-bookings` & Venue OS with Signature Motion & Approval Status",
       "labels": [
         "task",
-        "phase-1",
+        "v2-upgrade",
         "ui",
-        "design"
+        "design",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 3: Phone OTP Authentication & Role-Based Access Control**\n\n### Description\nBuild a compact inline OTP authentication widget embedded directly inside the public booking checkout bottom sheet so players authenticate without leaving `/v/[slug]`.\n\n### Technical & Design Specification\nDesign: Compact single-column inline block with `+91` input -> `Get OTP` emerald CTA -> 6-digit OTP input -> auto-verify callback `onAuthenticated(user)` without losing selected court/slot state.\n\n### Target File Paths\n- `apps/web/src/components/booking/OtpQuickLogin.tsx`\n\n### Acceptance Criteria\n- [ ] Player authenticates inside the drawer with zero page reload.\n- [ ] Parent checkout drawer immediately proceeds to slot hold upon `onAuthenticated`.\n\n### Automated Tests Required\nComponent test verifies state preservation and callback invocation.\n\n### Dependencies\n`Depends on: E3-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E3-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 13: Signature Motion System & Complete Consumer + Venue OS Web Redesign**\n\n### Description\nUpgrade `/login` to the full Duet-style `AuroraHeader` + `AnimatedOtpFlow`, add `/my-bookings` digital ticket wallet, enrich `/v/[slug]` with amenities + verified reviews + smooth spring checkout sheet, and add a clear `Pending Admin Approval / Live / Rejected` banner inside Venue OS.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: `/login` matches the reference video choreography verbatim. `/my-bookings` features sliding `Upcoming / Past / Cancelled` tabs (`layoutId`), quick-open QR Pass modal, and 1-tap Cancel. `/v/[slug]` adds amenity icons, verified review cards, and smooth slot-tap pulse. Venue OS shows an Amber `Pending Admin Review` or Emerald `Live on PlayOS` banner with rejection feedback if rejected.\n\n### Backend, API & DB Work\nConnects `/my-bookings` to `GET /api/bookings/me`, `/v/[slug]` reviews to `/api/public/venues/[slug]/reviews`, and `ApprovalStatusBanner` to venue's DB `approval_status`.\n\n### Target File Paths\n- `apps/web/src/app/login/page.tsx`\n- `apps/web/src/app/my-bookings/page.tsx`\n- `apps/web/src/app/v/[slug]/page.tsx`\n- `apps/web/src/components/booking/VenueReviewsSection.tsx`\n- `apps/web/src/components/venue-os/ApprovalStatusBanner.tsx`\n\n### Acceptance Criteria\n- [ ] Full player journey works end-to-end without typing a single URL manually: `/` -> `/v/[slug]` -> OTP modal -> UPI Checkout -> `/bookings/[id]` -> `/my-bookings`.\n- [ ] Venue owners clearly see their venue's Admin approval state and rejection reason if applicable.\n\n### Automated Tests Required\nComponent tests verify `/my-bookings` tabs, review form, and approval status banners.\n\n### Dependencies\n`Depends on: E13-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E13-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E4-T1",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T1] [Backend] Public Reference Catalog API (`GET /api/public/config` — Cities, Localities & Sports)",
+      "id": "E14-T1",
+      "epicNumber": 14,
+      "milestone": "Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)",
+      "title": "[E14-T1] [Backend/Payments/Social-Play] Open Games & Atomic Escrow Split-Pay APIs (`/api/games`, `/join`, `/release`)",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
+        "v2-upgrade",
+        "backend",
+        "payments",
+        "social-play"
       ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nExpose a lightweight cached API returning active `cities`, `serviceable_localities`, and `sports_catalog` directly from PostgreSQL so zero dropdowns or filters ever hardcode dynamic data in the frontend.\n\n### Technical & Design Specification\nQuery active rows (`is_active = true`) from `cities`, `serviceable_localities`, and `sports_catalog`, returning `{ cities, localities, sports }`. Cache-control `s-maxage=60, stale-while-revalidate=300`.\n\n### Target File Paths\n- `apps/web/src/app/api/public/config/route.ts`\n- `apps/web/src/app/api/public/config/__tests__/config.test.ts`\n\n### Acceptance Criteria\n- [ ] Returns active West Hyderabad localities and 3 launch sports from DB.\n- [ ] Adding a new active city/sport in DB appears immediately in API response without code deploy.\n\n### Automated Tests Required\nIntegration test confirms inactive rows are excluded and newly inserted DB rows appear.\n\n### Dependencies\n`Depends on: E1-T7`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)**\n\n### Description\nAllow confirmed booking holders to create Verified Open Games (`spotsTotal`, `perPlayerPaise`, `skillLevelMin/Max`, `notes`), let players join by funding their split into `player_escrow_liability` in the double-entry ledger, auto-refund on permitted dropout, and auto-release escrow upon QR check-in.\n\n### UI Behaviour, Design & Motion Feel\nPowers `/games` discovery feed, spot progress rings (`3/4 joined`), and `Escrow Protected` trust badges.\n\n### Backend, API & DB Work\nVerify `booking.status === 'confirmed'` and `booking.user_id === session.userId` before creating an Open Game. Post balanced double-entry escrow ledger rows on join, refund, and check-in release.\n\n### Target File Paths\n- `apps/web/src/app/api/games/route.ts`\n- `apps/web/src/app/api/games/[id]/join/route.ts`\n- `apps/web/src/app/api/games/[id]/leave/route.ts`\n- `packages/payments/src/escrow.ts`\n- `apps/web/src/app/api/games/__tests__/open-games.test.ts`\n\n### Acceptance Criteria\n- [ ] Cannot create an Open Game without a confirmed booking ID.\n- [ ] Joining player's split is held in balanced escrow ledger and released to host/venue on QR check-in.\n- [ ] Dropout within cutoff triggers 100% instant escrow refund.\n\n### Automated Tests Required\nIntegration tests verify verified-host guard, spot capacity lock, and `SUM(debit) === SUM(credit)` across escrow lifecycle.\n\n### Dependencies\n`Depends on: E11-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E14-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E4-T2",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T2] [Backend] Venue Onboarding API (`POST /api/venue-os/venues`) & Branded Slug Generator",
+      "id": "E14-T2",
+      "epicNumber": 14,
+      "milestone": "Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)",
+      "title": "[E14-T2] [Backend/Social-Play] Utility Match Chat, Emergency Sub Radar (5 km) & Show-Up Guarantee Engine",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
+        "v2-upgrade",
+        "backend",
+        "social-play"
       ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nAllow authenticated venue owners to create a venue profile validated against active DB `serviceable_localities`, generate a unique branded slug, and automatically provision its `venue_payable` ledger account.\n\n### Technical & Design Specification\nValidate `{ name, localityId, address, lat, lng, upiId }` against active `serviceable_localities` in DB + PostGIS coordinate check (`ST_SetSRID(ST_MakePoint(lng, lat), 4326)`). Reject reserved slugs (`admin`, `api`, `dashboard`, `login`, `v`, `bookings`, `support`, `terms`). Wrap `venues` insert + `ledger_accounts` (`venue_payable`) insert in one DB transaction.\n\n### Target File Paths\n- `packages/validators/src/venue.ts`\n- `apps/web/src/lib/venues/slug.ts`\n- `apps/web/src/app/api/venue-os/venues/route.ts`\n- `apps/web/src/app/api/venue-os/venues/__tests__/venues.test.ts`\n\n### Acceptance Criteria\n- [ ] Valid onboarding returns `201` with `{ venue }` and creates the `venue_payable` ledger account.\n- [ ] Reserved slugs or inactive/non-existent `localityId` return `400`.\n- [ ] Unauthenticated/player requests return `401`/`403`.\n\n### Automated Tests Required\nIntegration tests cover valid creation, reserved slug rejection, inactive locality rejection, and transactional ledger account provisioning.\n\n### Dependencies\n`Depends on: E3-T3, E4-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)**\n\n### Description\nImplement participant-only match coordination chat, 1-tap PostGIS 5 km Emergency Sub Radar broadcast with optional fill discount, and automatic ₹150 Show-Up Guarantee wallet credit when a venue cancels within 4 hours of slot start.\n\n### UI Behaviour, Design & Motion Feel\nPowers in-game chat drawer, animated radar pulse modal (`Searching players within 5 km...`), and Player Wallet credit balance chip.\n\n### Backend, API & DB Work\nSub Radar queries players in DB within `5000m` (`ST_DWithin`) matching sport/skill and dispatches WhatsApp/push via `NotificationProvider`. Show-Up Guarantee triggers inside `POST /api/bookings/[id]/cancel` when initiated by `venue_owner` within DB-configured `show_up_guarantee_window_minutes` (default 240m), posting balanced ledger rows debiting `venue_payable` and crediting `player_wallet` (`15000` paise from `platform_configs`).\n\n### Target File Paths\n- `apps/web/src/app/api/games/[id]/messages/route.ts`\n- `apps/web/src/app/api/games/[id]/sub-radar/route.ts`\n- `packages/payments/src/show-up-guarantee.ts`\n- `apps/web/src/app/api/games/__tests__/sub-radar-guarantee.test.ts`\n\n### Acceptance Criteria\n- [ ] Match chat restricts read/write strictly to game host and joined participants (`403` otherwise).\n- [ ] Venue cancellation within 4 hours automatically credits `15000` paise to player wallet with balanced ledger entries.\n\n### Automated Tests Required\nIntegration tests verify chat RBAC, PostGIS 5 km radius query, and balanced Show-Up Guarantee ledger posting.\n\n### Dependencies\n`Depends on: E14-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E14-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E4-T3",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T3] [Backend] Court Inventory API (`POST /api/venue-os/courts`)",
+      "id": "E14-T3",
+      "epicNumber": 14,
+      "milestone": "Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)",
+      "title": "[E14-T3] [UI/Design/Motion/Social-Play] Open Games Lobby (`/games`), Host Game Modal, Match Chat & Sub Radar UI",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nAllow venue owners to add courts to their venue using active sports from `sports_catalog` in the DB.\n\n### Technical & Design Specification\nValidate `{ venueId, name, sportSlug, surfaceType }`. Verify `sportSlug` exists and is active in `sports_catalog`. Verify caller owns `venueId` (`403 Not Venue Owner`). Return `{ court: CourtDTO }`.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/courts/route.ts`\n- `apps/web/src/app/api/venue-os/courts/__tests__/courts.test.ts`\n\n### Acceptance Criteria\n- [ ] Owner can add courts for any active sport in `sports_catalog`.\n- [ ] Non-owners receive `403` and unknown/inactive `sportSlug` returns `400`.\n\n### Automated Tests Required\nIntegration tests verify ownership check, DB sport lookup, and creation response.\n\n### Dependencies\n`Depends on: E4-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E4-T4",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T4] [Backend] Dynamic Hourly Pricing Rules API (`POST /api/venue-os/pricing-rules`) & Calculator",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nAllow venue owners to configure day-of-week and time-window hourly rates in integer paise, rejecting overlapping rules, and provide a pure IST price resolver.\n\n### Technical & Design Specification\nValidate `{ courtId, dayOfWeek, startTime, endTime, pricePaise }` (strict integer `pricePaise > 0`, `startTime < endTime`). Check existing DB rules for overlap on `(court_id, day_of_week)` and return `400 OVERLAPPING_PRICING_RULE` if conflicted. Export `resolveSlotPricePaise(rules, slotDateIST, startTime)`.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/pricing-rules/route.ts`\n- `apps/web/src/lib/pricing/calculator.ts`\n- `apps/web/src/lib/pricing/__tests__/calculator.test.ts`\n\n### Acceptance Criteria\n- [ ] Overlapping time windows on the same court/day return `400 OVERLAPPING_PRICING_RULE`.\n- [ ] Calculator resolves weekday base, weekday post-18:00 peak, and weekend rates in exact integer paise.\n- [ ] `venue_staff` receives `403`.\n\n### Automated Tests Required\nUnit + integration tests verify overlap detection, RBAC, and exact paise calculation across all 7 days.\n\n### Dependencies\n`Depends on: E4-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E4-T5",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T5] [UI/Design] Venue OS Dashboard Layout & Onboarding Wizard (`/dashboard/onboarding`)",
-      "labels": [
-        "task",
-        "phase-1",
+        "v2-upgrade",
         "ui",
-        "design"
+        "design",
+        "motion",
+        "social-play"
       ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nBuild the role-aware Venue OS shell and the DB-driven venue onboarding wizard with live `/v/[slug]` preview and 1-click WhatsApp link copy.\n\n### Technical & Design Specification\nDesign: Deep Slate (`#0F172A`) desktop sidebar + mobile bottom tab bar (`Live Grid`, `Check-In`, `Courts`, `Pricing`, `Settlements`; hide `Pricing`/`Settlements` for `venue_staff`). Onboarding form dynamically fetches cities/localities from `GET /api/public/config` (zero hardcoded city lists), shows live `/v/[slug]` preview, and displays an Emerald celebration card with 1-click Copy Link on completion.\n\n### Target File Paths\n- `apps/web/src/app/dashboard/layout.tsx`\n- `apps/web/src/components/venue-os/DashboardNav.tsx`\n- `apps/web/src/app/dashboard/onboarding/page.tsx`\n- `apps/web/src/components/venue-os/OnboardingForm.tsx`\n\n### Acceptance Criteria\n- [ ] City and locality dropdowns populate dynamically from `/api/public/config`.\n- [ ] Role-based nav hides owner-only tabs from `venue_staff`.\n- [ ] Submitting valid venue details creates the venue and reveals the copyable `/v/[slug]` URL.\n\n### Automated Tests Required\nComponent tests verify dynamic dropdown population, role nav filtering, and form validation.\n\n### Dependencies\n`Depends on: E2-T5, E4-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 14: Social Play & Anti-Scam Moat (Open Games Escrow, Match Chat, Sub Radar & Show-Up Guarantee)**\n\n### Description\nBuild the animated Open Games Lobby where players discover nearby games, host games from their confirmed bookings, pay their escrow split in 1 tap, chat with teammates, and fire the Emergency Sub Radar.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Sport + skill filter pills, game cards with circular animated spot-fill rings (`3/4`), `Escrow Protected` emerald shield, `Host a Game` flow linked from `/my-bookings`, smooth slide-up `MatchChatDrawer`, and an animated concentric emerald radar wave (`SubRadarPulseModal`) when triggering `Need 1 Player`.\n\n### Backend, API & DB Work\nConsumes `/api/games`, `/join`, `/leave`, `/messages`, and `/sub-radar`.\n\n### Target File Paths\n- `apps/web/src/app/games/page.tsx`\n- `apps/web/src/app/games/[id]/page.tsx`\n- `apps/web/src/components/games/HostGameDialog.tsx`\n- `apps/web/src/components/games/MatchChatDrawer.tsx`\n- `apps/web/src/components/games/SubRadarPulseModal.tsx`\n\n### Acceptance Criteria\n- [ ] Players can filter open games by city, sport, and skill level and join in <= 3 taps.\n- [ ] Hosts can launch a game directly from a confirmed booking and trigger Sub Radar with visual feedback.\n\n### Automated Tests Required\nComponent tests verify game card rendering, join/leave state updates, and chat submission.\n\n### Dependencies\n`Depends on: E13-T3, E14-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E14-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E4-T6",
-      "epicNumber": 4,
-      "milestone": "Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing",
-      "title": "[E4-T6] [UI/Design] Court Inventory Manager & Visual Pricing Matrix Editor (`/dashboard/courts`, `/dashboard/pricing`)",
+      "id": "E15-T1",
+      "epicNumber": 15,
+      "milestone": "Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments",
+      "title": "[E15-T1] [Backend/Social-Play] Dual-Confirmed Match Scoring, Elo Rating Engine & City Leaderboards API",
       "labels": [
         "task",
-        "phase-1",
-        "ui",
-        "design"
+        "v2-upgrade",
+        "backend",
+        "social-play"
       ],
-      "body": "### Parent Epic\n**Epic 4: Venue OS — Onboarding, Court Setup & Dynamic Pricing**\n\n### Description\nBuild the UI for venue owners to add/view courts (using DB-driven sports catalog and local `APP_ASSETS` thumbnails) and configure weekday/peak/weekend hourly pricing in `₹`.\n\n### Technical & Design Specification\nDesign: Court cards with local sport imagery via `resolveAssetByKey(sport.fallbackAssetKey)`. Pricing Matrix Editor shows a clean day-by-hour grid with quick-fill chips (`Weekday Base`, `Weekday Peak 6–11 PM`, `Weekend All-Day`), converts user `₹` input to integer paise strictly at submit boundary, and surfaces overlap errors inline.\n\n### Target File Paths\n- `apps/web/src/app/dashboard/courts/page.tsx`\n- `apps/web/src/app/dashboard/pricing/page.tsx`\n- `apps/web/src/components/venue-os/PricingMatrixEditor.tsx`\n\n### Acceptance Criteria\n- [ ] Sport selector populates from DB (`sports_catalog`), zero hardcoded sport arrays.\n- [ ] All API payloads send integer `pricePaise` (e.g., `₹450` -> `45000`).\n- [ ] Overlapping rule error from API highlights the conflicting row.\n\n### Automated Tests Required\nComponent tests verify integer paise submission and overlap error handling.\n\n### Dependencies\n`Depends on: E4-T4, E4-T5`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E4-T6` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments**\n\n### Description\nImplement the anti-inflation Elo rating engine requiring both team captains to confirm the score before updating `player_elo_ratings`, plus city/locality/sport leaderboard queries.\n\n### UI Behaviour, Design & Motion Feel\nPowers verified Elo badge (`1420 Elo • Gold`), post-match score confirmation card, and `/leaderboards` podium.\n\n### Backend, API & DB Work\nPure K-factor Elo calculator with anti-inflation dampening. Score enters `pending_opponent_confirmation` until the second captain confirms; only then updates both ratings atomically.\n\n### Target File Paths\n- `apps/web/src/lib/elo/calculator.ts`\n- `apps/web/src/app/api/matches/score/route.ts`\n- `apps/web/src/app/api/leaderboards/route.ts`\n- `apps/web/src/lib/elo/__tests__/calculator.test.ts`\n\n### Acceptance Criteria\n- [ ] Single-sided score submission never mutates Elo until opponent confirms.\n- [ ] Leaderboard API filters dynamically by any DB `cityId`, `localityId`, and `sportId`.\n\n### Automated Tests Required\nUnit tests verify Elo math symmetry and dual-confirmation guard.\n\n### Dependencies\n`Depends on: E11-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E15-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E5-T1",
-      "epicNumber": 5,
-      "milestone": "Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking",
-      "title": "[E5-T1] [Backend] Upstash Redis Atomic Slot Lock (`SET NX EX 300`) & Ownership-Safe Release",
+      "id": "E15-T2",
+      "epicNumber": 15,
+      "milestone": "Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments",
+      "title": "[E15-T2] [Backend/Payments] Off-Peak / Venue Passes & Tournament Bracket APIs (`/api/passes`, `/api/tournaments`)",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking**\n\n### Description\nImplement the distributed slot-locking primitive on Upstash Redis using atomic `SET NX EX 300`, ownership-checked Lua release, and TTL inspection for `retryAfterSeconds`.\n\n### Technical & Design Specification\nCanonical key: `venue:{venueId}:court:{courtId}:slot:{YYYY-MM-DD}:{HH:mm}`. Acquire via `SET <key> <userId> NX EX 300` (TTL configurable via `platform_configs`). Release via atomic Lua compare-and-delete so User B can never unlock User A's hold. Include in-memory mock strictly for unit tests.\n\n### Target File Paths\n- `apps/web/src/lib/redis/client.ts`\n- `apps/web/src/lib/redis/slot-lock.ts`\n- `apps/web/src/lib/redis/__tests__/slot-lock.test.ts`\n\n### Acceptance Criteria\n- [ ] First caller receives `{ acquired: true }`; concurrent callers receive `{ acquired: false, retryAfterSeconds }`.\n- [ ] Non-owner release attempt leaves the lock intact.\n\n### Automated Tests Required\n20-way parallel `Promise.all` Vitest test asserts exactly 1 winner and 19 rejections.\n\n### Dependencies\n`Depends on: E1-T2, E1-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E5-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E5-T2",
-      "epicNumber": 5,
-      "milestone": "Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking",
-      "title": "[E5-T2] [Backend] Public Venue & Real-Time Slot Matrix APIs (`GET /api/public/venues/[slug]` & `/slots`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking**\n\n### Description\nServe public venue details, active courts, and the real-time IST slot availability matrix merging PostgreSQL bookings, DB pricing rules, and live Redis holds.\n\n### Technical & Design Specification\n`GET /api/public/venues/[slug]` returns `{ venue, courts }` (`404` if missing/inactive). `GET /api/public/venues/[slug]/slots?date=YYYY-MM-DD&sport=...` validates IST date (rejects past dates with `400 INVALID_DATE`), reads operating hours and `pricing_rules` from DB, batch-reads Redis locks via `MGET`, merges active PG bookings, and returns each slot with `status: 'available' | 'held' | 'booked'` and integer `pricePaise`.\n\n### Target File Paths\n- `apps/web/src/app/api/public/venues/[slug]/route.ts`\n- `apps/web/src/app/api/public/venues/[slug]/slots/route.ts`\n- `apps/web/src/lib/availability/slot-matrix.ts`\n- `apps/web/src/lib/availability/__tests__/slot-matrix.test.ts`\n\n### Acceptance Criteria\n- [ ] Past IST dates return `400 INVALID_DATE`.\n- [ ] Slots reflect live precedence: `booked > held > available`.\n- [ ] Prices and operating hours come 100% from DB `pricing_rules`.\n\n### Automated Tests Required\nUnit + integration tests verify IST midnight boundaries, Redis hold overlay, and DB-driven pricing.\n\n### Dependencies\n`Depends on: E4-T4, E5-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E5-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E5-T3",
-      "epicNumber": 5,
-      "milestone": "Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking",
-      "title": "[E5-T3] [Backend] Atomic Slot Hold API (`POST /api/bookings/hold`) & Fee Attribution",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking**\n\n### Description\nAcquire the 5-minute Redis slot lock, compute DB-driven court price and platform fee (`0` for direct links/regulars; DB-configured discovery bps for net-new marketplace players), create the `pending_payment` booking, and initiate the payment order.\n\n### Technical & Design Specification\n1) Acquire Redis lock -> `409 SLOT_ALREADY_LOCKED` with `retryAfterSeconds` on miss. 2) Read `basePricePaise` from DB `pricing_rules`, check `venue_regulars`, read `marketplace_commission_bps` from `platform_configs` (`0` for `direct_link` or `is_direct_regular = true`). 3) Insert `bookings` (`pending_payment`, `expires_at = NOW() + 5m`, `booking_reference`, 6-digit `check_in_pin`, HMAC `qr_code_secret`). 4) Call `PaymentProvider.createOrder` and store `razorpay_order_id`. 5) On any DB/gateway error, release Redis lock immediately.\n\n### Target File Paths\n- `packages/validators/src/booking.ts`\n- `apps/web/src/app/api/bookings/hold/route.ts`\n- `apps/web/src/app/api/bookings/__tests__/hold.test.ts`\n\n### Acceptance Criteria\n- [ ] Returns `{ bookingId, razorpayOrderId, expiresAt }` on success.\n- [ ] Concurrent hold returns `409` with standardized JSON error envelope.\n- [ ] Direct-link and existing regular bookings always compute `platformFeePaise = 0`.\n\n### Automated Tests Required\nIntegration tests verify `409` conflict, `0` fee for regulars, DB commission bps for marketplace, and lock cleanup on failure.\n\n### Dependencies\n`Depends on: E5-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E5-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E5-T4",
-      "epicNumber": 5,
-      "milestone": "Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking",
-      "title": "[E5-T4] [Backend] Orphaned `pending_payment` Expiration Sweeper & Internal Cron Route",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 5: Real-Time Availability Engine & 5-Minute Redis Slot Locking**\n\n### Description\nMark abandoned `pending_payment` bookings whose `expires_at` timestamp has passed as `expired` so PostgreSQL's partial unique index releases the slot cleanly.\n\n### Technical & Design Specification\nExecute `UPDATE bookings SET status = 'expired' WHERE status = 'pending_payment' AND expires_at < NOW() RETURNING id`. Protect cron route with `CRON_SECRET` bearer token.\n\n### Target File Paths\n- `apps/web/src/lib/bookings/expire-holds.ts`\n- `apps/web/src/app/api/internal/cron/expire-holds/route.ts`\n- `apps/web/src/lib/bookings/__tests__/expire-holds.test.ts`\n\n### Acceptance Criteria\n- [ ] Expired holds transition to `expired` while active holds and `confirmed` rows remain untouched.\n- [ ] Unauthorized cron calls return `401`.\n\n### Automated Tests Required\nIntegration test confirms an expired hold frees the slot for a brand-new booking without PG `23505`.\n\n### Dependencies\n`Depends on: E5-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E5-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E6-T1",
-      "epicNumber": 6,
-      "milestone": "Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
-      "title": "[E6-T1] [Payments] `PaymentProvider` Interface, Razorpay PG/RazorpayX Adapter & Mock Provider",
-      "labels": [
-        "task",
-        "phase-1",
-        "payments"
-      ],
-      "body": "### Parent Epic\n**Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger**\n\n### Description\nEncapsulate order creation, constant-time HMAC-SHA256 webhook signature verification, full refunds, and RazorpayX batch payouts behind `PaymentProvider`.\n\n### Technical & Design Specification\nImplement `createOrder`, `verifyWebhookSignature` (`crypto.timingSafeEqual`), `initiateRefund`, and `createPayout` using strict integer paise. Switch between `RazorpayProvider` (Test keys in Dev, Live keys in Prod) and `MockPaymentProvider` (unit/E2E tests) via env config. Never import Razorpay SDK in `apps/web`.\n\n### Target File Paths\n- `packages/payments/src/interface.ts`\n- `packages/payments/src/razorpay-provider.ts`\n- `packages/payments/src/mock-provider.ts`\n- `packages/payments/src/index.ts`\n- `packages/payments/src/__tests__/razorpay-provider.test.ts`\n\n### Acceptance Criteria\n- [ ] Valid HMAC signatures return `true`; tampered payloads or wrong secrets return `false`.\n- [ ] Zero direct Razorpay SDK imports exist outside `packages/payments`.\n\n### Automated Tests Required\nVitest tests verify HMAC validation, order/refund/payout payloads, and mock provider parity.\n\n### Dependencies\n`Depends on: E1-T2, E1-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E6-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E6-T2",
-      "epicNumber": 6,
-      "milestone": "Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
-      "title": "[E6-T2] [Payments] Append-Only Double-Entry Ledger Service & `venue_regulars` Attribution Engine",
-      "labels": [
-        "task",
-        "phase-1",
-        "payments"
-      ],
-      "body": "### Parent Epic\n**Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger**\n\n### Description\nBuild the atomic double-entry bookkeeping engine enforcing `SUM(debit_paise) === SUM(credit_paise)` on every monetary event and recording permanent 0%-commission regular attribution.\n\n### Technical & Design Specification\nValidate balanced debits/credits and strictly positive `amount_paise > 0` before inserting into `ledger_entries`. On confirmed online booking: Debit `gateway_receivable` (`totalPricePaise`), Credit `venue_payable` (`totalPricePaise - platformFeePaise`), and if `platformFeePaise > 0` Credit `platform_fee_revenue` (`platformFeePaise`). Upsert `venue_regulars` (`is_direct_regular = true`) whenever `booking_source IN ('direct_link', 'walk_in')`.\n\n### Target File Paths\n- `packages/payments/src/ledger.ts`\n- `packages/payments/src/__tests__/ledger.test.ts`\n\n### Acceptance Criteria\n- [ ] Unbalanced entry sets throw an error before any SQL executes.\n- [ ] Direct-link and walk-in players are recorded as `is_direct_regular = true` and pay 0% platform fee on all future bookings at that venue.\n\n### Automated Tests Required\nUnit + integration tests verify balance invariant, positive-only amounts, and repeat-regular 0% fee.\n\n### Dependencies\n`Depends on: E1-T6, E6-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E6-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E6-T3",
-      "epicNumber": 6,
-      "milestone": "Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
-      "title": "[E6-T3] [Backend/Payments] Idempotent `POST /api/webhooks/razorpay` Handler",
-      "labels": [
-        "task",
-        "phase-1",
+        "v2-upgrade",
         "backend",
         "payments"
       ],
-      "body": "### Parent Epic\n**Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger**\n\n### Description\nIngest Razorpay `payment.captured` webhooks, validate HMAC signatures, deduplicate retries via `webhook_events` and `ledger_entries.idempotency_key`, atomically confirm bookings and post ledger entries, and release the Redis lock.\n\n### Technical & Design Specification\nRead raw body; verify `X-Razorpay-Signature` (`400 INVALID_SIGNATURE` if invalid). Check `idempotency_key = 'rzp_pay_' + payload.payment.id`; if already recorded, log duplicate and return `200 OK` (`{ received: true }`). Inside one PG transaction: insert `webhook_events`, update booking `pending_payment -> confirmed`, post balanced ledger rows, upsert `venue_regulars`. Post-commit: `DEL` Redis lock and trigger async WhatsApp ticket dispatch.\n\n### Target File Paths\n- `apps/web/src/app/api/webhooks/razorpay/route.ts`\n- `apps/web/src/app/api/webhooks/razorpay/__tests__/webhook.test.ts`\n\n### Acceptance Criteria\n- [ ] Invalid signature returns `400` and mutates zero DB rows.\n- [ ] Replaying the same `payment.captured` event 3 times returns `200 OK` every time with exactly 1 booking confirmation and 1 balanced ledger group.\n\n### Automated Tests Required\nIntegration test replays identical webhooks sequentially and concurrently, asserting `0` duplicate ledger rows and `SUM(debit) === SUM(credit)`.\n\n### Dependencies\n`Depends on: E5-T3, E6-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E6-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments**\n\n### Description\nBuild APIs for purchasing DB-configured Off-Peak / Venue Passes (redeemable during checkout in integer paise) and registering for single-elimination / round-robin tournaments with automated bracket generation.\n\n### UI Behaviour, Design & Motion Feel\nPowers `/passes` membership cards, checkout pass-redemption toggle, and `/tournaments` bracket viewer.\n\n### Backend, API & DB Work\nAll pass prices and tournament entry fees stored in integer paise and posted through the balanced double-entry ledger. Pure bracket generator supports 4, 8, 16, and 32 teams.\n\n### Target File Paths\n- `apps/web/src/app/api/passes/route.ts`\n- `apps/web/src/app/api/passes/purchase/route.ts`\n- `apps/web/src/app/api/tournaments/route.ts`\n- `apps/web/src/app/api/tournaments/[id]/register/route.ts`\n- `apps/web/src/lib/tournaments/brackets.ts`\n\n### Acceptance Criteria\n- [ ] Purchasing a pass posts balanced ledger rows and grants redeemable credits in `user_passes`.\n- [ ] Bracket generator produces deterministic valid rounds for 4/8/16-team draws.\n\n### Automated Tests Required\nUnit + integration tests verify bracket generation, pass credit deduction, and ledger balance.\n\n### Dependencies\n`Depends on: E11-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E15-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E6-T4",
-      "epicNumber": 6,
-      "milestone": "Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger",
-      "title": "[E6-T4] [Backend] Signed HMAC QR Ticket Generator & Pluggable WhatsApp `NotificationProvider`",
+      "id": "E15-T3",
+      "epicNumber": 15,
+      "milestone": "Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments",
+      "title": "[E15-T3] [UI/Design/Motion] Player Profile, Elo Leaderboards (`/leaderboards`), Passes (`/passes`) & Tournaments (`/tournaments`) UI",
       "labels": [
         "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 6: Razorpay UPI Checkout, Idempotent Webhooks & Double-Entry Ledger**\n\n### Description\nGenerate tamper-proof HMAC-signed QR check-in tickets (plus SVG QR rendering data) and dispatch automated WhatsApp booking confirmations logged in `notification_logs`.\n\n### Technical & Design Specification\nSign `{ bookingId, courtId, slotDate, startTime }` with `QR_HMAC_SECRET`. Implement `NotificationProvider` with `MetaWhatsAppCloudAdapter` (Prod) and `MockWhatsAppAdapter` (Dev/Test). Persist every attempt in `notification_logs`.\n\n### Target File Paths\n- `apps/web/src/lib/notifications/qr-ticket.ts`\n- `apps/web/src/lib/notifications/whatsapp.ts`\n- `apps/web/src/lib/notifications/__tests__/whatsapp.test.ts`\n\n### Acceptance Criteria\n- [ ] Tampered QR payloads fail HMAC verification.\n- [ ] Every confirmed booking creates a `notification_logs` row with status and external message ID.\n\n### Automated Tests Required\nUnit tests verify HMAC sign/verify round-trip and mock dispatch logging.\n\n### Dependencies\n`Depends on: E1-T6, E6-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E6-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E7-T1",
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[E7-T1] [UI/Design] RSC Branded Venue Page (`/v/[slug]`), Hero Banner & WhatsApp OG Metadata",
-      "labels": [
-        "task",
-        "phase-1",
+        "v2-upgrade",
         "ui",
-        "design"
+        "design",
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)**\n\n### Description\nBuild the server-rendered branded venue landing page displaying DB-fetched venue info, local Antigravity hero/fallback imagery, and dynamic WhatsApp OpenGraph metadata.\n\n### Technical & Design Specification\nDesign: Full-bleed 3:2 mobile hero card using `resolveAssetByKey(sport.fallbackAssetKey)` with Deep Slate gradient overlay (WCAG >= 4.5:1 contrast), DB-driven locality badge, venue address, and Electric Emerald `0% Direct Booking Fee` badge. `generateMetadata` populates `og:title`, `og:description`, and `og:image` (`/images/og/whatsapp-venue-share.png`). Unknown/inactive slugs call `notFound()`.\n\n### Target File Paths\n- `apps/web/src/app/v/[slug]/page.tsx`\n- `apps/web/src/components/booking/VenueHero.tsx`\n\n### Acceptance Criteria\n- [ ] SSR HTML contains venue-specific OpenGraph title/description and `/images/og/whatsapp-venue-share.png`.\n- [ ] Zero hardcoded venue names, addresses, or external image URLs.\n\n### Automated Tests Required\nRoute/SSR test validates OG meta tags, `404` on invalid slug, and zero external URLs.\n\n### Dependencies\n`Depends on: E2-T5, E5-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E7-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 15: Player Retention: Verified Elo Ratings, Leaderboards, Passes & Tournaments**\n\n### Description\nBuild the player profile (wallet balance, verified Elo badges, active passes, match history), animated city leaderboards, Off-Peak Pass cards, and interactive Tournament Bracket viewer.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Top-3 animated podium on `/leaderboards` with city/sport filter pills, holographic-accent Pass cards with remaining hours bar, and clean horizontally scrollable `BracketViewer`.\n\n### Backend, API & DB Work\nConsumes `/api/leaderboards`, `/api/passes`, `/api/tournaments`, and `/api/matches/score`.\n\n### Target File Paths\n- `apps/web/src/app/profile/page.tsx`\n- `apps/web/src/app/leaderboards/page.tsx`\n- `apps/web/src/app/passes/page.tsx`\n- `apps/web/src/app/tournaments/page.tsx`\n- `apps/web/src/components/tournaments/BracketViewer.tsx`\n\n### Acceptance Criteria\n- [ ] All data loads dynamically from PostgreSQL (zero hardcoded players, passes, or tournaments).\n- [ ] Mobile-responsive layout across `390px` and desktop viewports.\n\n### Automated Tests Required\nComponent tests verify podium rendering, pass cards, and bracket round layout.\n\n### Dependencies\n`Depends on: E13-T3, E15-T1, E15-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E15-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E7-T2",
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[E7-T2] [UI/Design] DB-Driven Sport Filter Pills & 7-Day IST Horizontal Date Strip",
+      "id": "E16-T1",
+      "epicNumber": 16,
+      "milestone": "Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
+      "title": "[E16-T1] [Mobile/Infra] Initialize Expo React Native Workspace (`apps/mobile`), Expo Router, Reanimated v3 & Typed API Client",
       "labels": [
         "task",
-        "phase-1",
+        "v2-upgrade",
+        "mobile",
+        "infra"
+      ],
+      "body": "### Parent Epic\n**Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)**\n\n### Description\nReplace `apps/mobile/.gitkeep` with a production Expo SDK 52 + Expo Router + `react-native-reanimated` + `react-native-gesture-handler` + `expo-haptics` workspace sharing `@playos/validators` types and connecting to `EXPO_PUBLIC_API_URL`.\n\n### UI Behaviour, Design & Motion Feel\nLocks exact Deep Slate (`#0F172A`), Electric Emerald (`#059669`), Amber (`#D97706`), and Reanimated spring config presets matching `docs/DESIGN_MOTION_SPEC.md`.\n\n### Backend, API & DB Work\nTyped API client attaches secure token/session storage (`expo-secure-store`), handles `401` refresh, and parses standardized `{ error: { code, message, details } }` envelopes.\n\n### Target File Paths\n- `apps/mobile/package.json`\n- `apps/mobile/app.json`\n- `apps/mobile/tsconfig.json`\n- `apps/mobile/babel.config.js`\n- `apps/mobile/src/lib/api-client.ts`\n- `apps/mobile/src/theme/tokens.ts`\n\n### Acceptance Criteria\n- [ ] `pnpm --filter @playos/mobile typecheck` passes cleanly inside the Turborepo monorepo.\n- [ ] Zero hardcoded API URLs (uses `EXPO_PUBLIC_API_URL` for Dev vs. Prod).\n\n### Automated Tests Required\nUnit tests verify API client auth headers and error envelope parsing.\n\n### Dependencies\n`Depends on: E11-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E16-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
+    },
+    {
+      "id": "E16-T2",
+      "epicNumber": 16,
+      "milestone": "Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
+      "title": "[E16-T2] [Mobile/Design/Motion] Native Splash, Aurora Morphing Auth & Signature OTP Petal-to-Badge Screen (Reanimated v3)",
+      "labels": [
+        "task",
+        "v2-upgrade",
+        "mobile",
+        "design",
+        "motion"
+      ],
+      "body": "### Parent Epic\n**Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)**\n\n### Description\nImplement the exact native iOS/Android choreography shown in the reference Duet videos using Reanimated v3 shared values + `expo-haptics`.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Full-bleed splash -> spring logo reveal -> curved bottom white sheet sliding over animated aurora gradient header -> smooth height/hue morph between Login & Create Profile -> 6 staggered wave-entry OTP pills with odometer digit flip -> on 6th digit, 6 boxes morph into 6 orbiting rotating pill petals (`Checking your code`) -> on error, snap back with haptic error buzz + horizontal shake (`Let's try again`) -> on success, petals converge into a blooming scalloped Emerald verified badge with animated SVG checkmark + haptic success pulse (`You're verified!`).\n\n### Backend, API & DB Work\nCalls `POST /api/auth/otp/send` and `POST /api/auth/otp/verify` and persists authenticated session in `expo-secure-store`.\n\n### Target File Paths\n- `apps/mobile/app/(auth)/login.tsx`\n- `apps/mobile/src/components/motion/AuroraHeaderNative.tsx`\n- `apps/mobile/src/components/motion/AnimatedOtpNative.tsx`\n\n### Acceptance Criteria\n- [ ] Runs at smooth 60fps on iOS Simulator and Android Emulator via Reanimated UI worklets.\n- [ ] Haptic feedback fires on digit tap, invalid-code shake, and verified bloom.\n\n### Automated Tests Required\nJest/Vitest state-machine tests cover all OTP states and auth API integration.\n\n### Dependencies\n`Depends on: E16-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E16-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
+    },
+    {
+      "id": "E16-T3",
+      "epicNumber": 16,
+      "milestone": "Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
+      "title": "[E16-T3] [Mobile/UI/Motion] Native Tab App: Pan-India Discovery, Venue Booking, UPI Checkout & Open Games",
+      "labels": [
+        "task",
+        "v2-upgrade",
+        "mobile",
         "ui",
-        "design"
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)**\n\n### Description\nBuild the sticky mobile header controls allowing players to filter by sports actually available at that venue (from DB) and pick any of the next 7 IST dates.\n\n### Technical & Design Specification\nDesign: Horizontal scrollable sport pills rendered strictly from the venue's DB courts/sports (never hardcoded 3-sport list) with local thumbnails, paired with a sticky 7-day `Asia/Kolkata` date strip (`Today`, `Tomorrow`, `Tue 22`, etc.) with Electric Emerald active pill.\n\n### Target File Paths\n- `apps/web/src/components/booking/SportSelector.tsx`\n- `apps/web/src/components/booking/DateStrip.tsx`\n\n### Acceptance Criteria\n- [ ] Only sports with active courts at that venue appear as filter pills.\n- [ ] Date strip computes dates strictly in `Asia/Kolkata` timezone.\n\n### Automated Tests Required\nComponent tests verify IST date rollover and dynamic sport pill rendering.\n\n### Dependencies\n`Depends on: E7-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E7-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)**\n\n### Description\nBuild the native player experience with floating glass tab bar (`Explore`, `Play`, `Tickets`, `Profile`), Admin-driven City/Locality picker, animated Venue Discovery cards, interactive court slot grid, gesture-driven UPI Checkout Bottom Sheet with 5-minute countdown, and Open Games Lobby.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Gesture-driven `@gorhom/bottom-sheet` checkout drawer, tactile slot press with `expo-haptics` light impact, live amber countdown progress bar, and smooth shared-element venue hero transitions.\n\n### Backend, API & DB Work\nConsumes `GET /api/public/config`, `GET /api/public/venues`, `GET /api/public/venues/[slug]/slots`, `POST /api/bookings/hold`, and `/api/games`.\n\n### Target File Paths\n- `apps/mobile/app/(tabs)/_layout.tsx`\n- `apps/mobile/app/(tabs)/index.tsx`\n- `apps/mobile/app/(tabs)/games.tsx`\n- `apps/mobile/app/venue/[slug].tsx`\n- `apps/mobile/src/components/booking/NativeCheckoutSheet.tsx`\n\n### Acceptance Criteria\n- [ ] Players can discover Admin-approved venues in any enabled Indian city, hold a slot, and complete UPI checkout end-to-end.\n- [ ] 409 slot conflicts trigger haptic warning + instant slot grid refresh.\n\n### Automated Tests Required\nUnit/component tests verify dynamic city/sport filtering and hold/409 handling.\n\n### Dependencies\n`Depends on: E13-T2, E14-T1, E16-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E16-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     },
     {
-      "id": "E7-T3",
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[E7-T3] [UI/Design] Real-Time Court-by-Hour Slot Availability Grid & Empty State",
+      "id": "E16-T4",
+      "epicNumber": 16,
+      "milestone": "Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)",
+      "title": "[E16-T4] [Mobile/UI/Motion] Native Offline QR Ticket Wallet, Player Profile & Staff Camera QR Check-In Mode",
       "labels": [
         "task",
-        "phase-1",
+        "v2-upgrade",
+        "mobile",
         "ui",
-        "design"
+        "motion"
       ],
-      "body": "### Parent Epic\n**Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)**\n\n### Description\nBuild the interactive mobile-first court slot grid fetching live availability from `/api/public/venues/[slug]/slots` with clear visual state differentiation and empty-state art.\n\n### Technical & Design Specification\nDesign: Grouped by DB court name + surface tag. Touch-friendly `44px+` slot tiles showing IST time (`6:00 PM`) and tabular rupee price (`formatInrFromPaise(slot.pricePaise)`): Available = Emerald border/surface, Held = Amber pill (`Held`), Booked = Muted Slate disabled strike-through. Loading skeleton shimmer while fetching; `APP_ASSETS.emptyStates.noBookings` when zero slots are available.\n\n### Target File Paths\n- `apps/web/src/components/booking/SlotBookingClient.tsx`\n- `apps/web/src/components/booking/SlotGrid.tsx`\n\n### Acceptance Criteria\n- [ ] Held and booked slots are visually distinct and non-clickable.\n- [ ] Switching dates or sports re-fetches live availability cleanly.\n- [ ] All displayed prices originate from DB `pricePaise`.\n\n### Automated Tests Required\nComponent tests verify disabled states, rupee formatting, and empty-state rendering.\n\n### Dependencies\n`Depends on: E7-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E7-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E7-T4",
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[E7-T4] [UI/Design] Mobile Bottom-Sheet UPI Checkout Drawer & 5-Minute Countdown Timer",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)**\n\n### Description\nBuild the slide-up mobile checkout drawer handling inline OTP login, `POST /api/bookings/hold`, live 5-minute countdown timer, `409` conflict recovery, and Razorpay UPI Intent trigger.\n\n### Technical & Design Specification\nDesign: Bottom `Sheet` with court/date/time summary, itemized fee breakdown (`Court Fee`, `Platform Fee: ₹0` Emerald badge for direct links, `Total` in `tabular-nums`), embedded `OtpQuickLogin` if signed out, live Amber `04:59` hold countdown synced to `expiresAt`, and full-width Emerald `Pay via UPI` CTA. On `409 SLOT_ALREADY_LOCKED`, show toast with `retryAfterSeconds` and refresh the slot grid.\n\n### Target File Paths\n- `apps/web/src/components/booking/CheckoutDrawer.tsx`\n\n### Acceptance Criteria\n- [ ] Countdown reaching `00:00` disables the Pay button and prompts re-selection.\n- [ ] `409` conflict shows a clear message and refreshes slot states immediately.\n- [ ] Razorpay checkout opens with exact `razorpayOrderId` and `totalPricePaise`.\n\n### Automated Tests Required\nComponent tests cover hold creation, timer expiration, and `409` conflict recovery.\n\n### Dependencies\n`Depends on: E3-T5, E6-T3, E7-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E7-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E7-T5",
-      "epicNumber": 7,
-      "milestone": "Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)",
-      "title": "[E7-T5] [UI/Design] Booking Confirmation Pass (`/bookings/[id]`) with Dynamic SVG QR & 6-Digit PIN",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 7: Public Branded Venue Booking Web App (`/v/[slug]`)**\n\n### Description\nBuild the digital booking receipt and entry pass displaying the verified confirmation badge, dynamic SVG QR code, offline 6-digit check-in PIN, and WhatsApp share button.\n\n### Technical & Design Specification\nDesign: High-contrast ticket card featuring `APP_ASSETS.emptyStates.slotConfirmedBadge`, booking reference, DB venue name/address/court/IST time, scannable SVG QR on crisp white quiet-zone container, large `tabular-nums` 6-digit PIN, and `Share Details on WhatsApp` link. Enforce booking-owner/venue-staff access check (`403` for unrelated users).\n\n### Target File Paths\n- `apps/web/src/app/bookings/[id]/page.tsx`\n- `apps/web/src/components/booking/BookingPassCard.tsx`\n\n### Acceptance Criteria\n- [ ] Confirmed booking renders SVG QR code, 6-digit PIN, and paid amount from DB.\n- [ ] Unrelated authenticated users receive `403`.\n\n### Automated Tests Required\nPage/component tests verify QR + PIN display and owner-only authorization.\n\n### Dependencies\n`Depends on: E6-T4, E7-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E7-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E8-T1",
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[E8-T1] [Backend] Live Desk Slot Grid API (`GET /api/venue-os/venues/[id]/grid`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In**\n\n### Description\nReturn the full court-by-hour operational schedule for a venue on a given IST date, merging DB bookings, live Redis holds, customer phones, booking sources, and check-in statuses.\n\n### Technical & Design Specification\nRestricted to `venue_staff`, `venue_owner`, and `admin` assigned to `venueId`. Returns structured `CourtGridDTO[]` with every hour slot's live state (`available`, `held`, `confirmed`, `checked_in`), `bookingSource`, and `bookingReference`.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/venues/[id]/grid/route.ts`\n- `apps/web/src/app/api/venue-os/venues/[id]/grid/__tests__/grid.test.ts`\n\n### Acceptance Criteria\n- [ ] Returns live Redis holds alongside confirmed/checked-in DB bookings.\n- [ ] Unauthorized roles or other-venue staff receive `403`.\n\n### Automated Tests Required\nIntegration tests verify RBAC, live Redis hold visibility, and court grouping.\n\n### Dependencies\n`Depends on: E3-T3, E5-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E8-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E8-T2",
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[E8-T2] [Backend] 1-Tap Offline Walk-In Booking API (`POST /api/venue-os/walk-ins`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In**\n\n### Description\nAllow front-desk staff to book an open slot offline (Cash or direct UPI) while respecting live online Redis locks, applying 0% platform commission, posting balanced ledger entries, and sending a WhatsApp receipt.\n\n### Technical & Design Specification\nAcquire Redis lock (`409` if held online). Upsert player by E.164 `customerPhone`. Read `basePricePaise` from DB `pricing_rules`, set `platform_fee_paise = 0`, `booking_source = 'walk_in'`, `status = 'confirmed'`. Upsert `venue_regulars` (`is_direct_regular = true`), post balanced walk-in ledger entries, release Redis lock, and enqueue WhatsApp QR pass.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/walk-ins/route.ts`\n- `apps/web/src/app/api/venue-os/walk-ins/__tests__/walk-ins.test.ts`\n\n### Acceptance Criteria\n- [ ] Walk-in on a slot currently held by an online checkout returns `409`.\n- [ ] `platform_fee_paise` is strictly `0` and player is marked `is_direct_regular = true`.\n- [ ] Balanced ledger entries and `notification_logs` record are created.\n\n### Automated Tests Required\nIntegration tests verify Redis collision `409`, `0` fee, and balanced ledger posting.\n\n### Dependencies\n`Depends on: E6-T4, E8-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E8-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E8-T3",
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[E8-T3] [Backend] Attendee QR HMAC & 6-Digit PIN Check-In API (`POST /api/venue-os/check-in`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In**\n\n### Description\nValidate an arriving player's HMAC-signed QR secret or offline 6-digit PIN for a specific court and transition their booking from `confirmed` to `checked_in`.\n\n### Technical & Design Specification\nValidate `{ courtId, qrSecret?, pin? }` (at least one required). Verify venue ownership/staff assignment, check HMAC signature or exact 6-digit PIN match against today's IST `confirmed` booking for `courtId`, update `status = 'checked_in'` and `checked_in_at = NOW()`. Return `400` on invalid/already-used codes and `404` if not found.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/check-in/route.ts`\n- `apps/web/src/app/api/venue-os/check-in/__tests__/check-in.test.ts`\n\n### Acceptance Criteria\n- [ ] Valid QR or 6-digit PIN transitions booking to `checked_in` with timestamp.\n- [ ] Tampered HMAC, wrong court, or already checked-in booking returns `400`.\n\n### Automated Tests Required\nIntegration tests cover valid QR, valid PIN, tampered QR, wrong court, and duplicate check-in.\n\n### Dependencies\n`Depends on: E6-T4, E8-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E8-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E8-T4",
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[E8-T4] [UI/Design] Receptionist Live Court Grid & 1-Tap Walk-In Modal (`/dashboard/grid`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In**\n\n### Description\nBuild the tablet/mobile receptionist schedule matrix with 10-second live auto-polling and a 1-tap walk-in reservation dialog.\n\n### Technical & Design Specification\nDesign: Sticky IST date selector + `Last synced` pill + manual refresh button. Color-coded court-by-hour matrix: Available (Emerald outline), Online Hold (Amber pulse), Confirmed Online (Deep Slate), Walk-In (Blue-Slate), Checked-In (Solid Emerald with checkmark). Tapping an available cell opens `WalkInDialog` with `+91` phone input, `Cash`/`UPI` toggle, DB-resolved price display, and 1-tap `Confirm Walk-In` button.\n\n### Target File Paths\n- `apps/web/src/app/dashboard/grid/page.tsx`\n- `apps/web/src/components/venue-os/LiveCourtGrid.tsx`\n- `apps/web/src/components/venue-os/WalkInDialog.tsx`\n\n### Acceptance Criteria\n- [ ] Grid auto-polls every 10 seconds and updates without losing scroll position.\n- [ ] Staff can log a walk-in in <= 3 taps; grid updates immediately upon `200`.\n- [ ] Tapping a `409`-conflicted slot surfaces a clear toast and refreshes.\n\n### Automated Tests Required\nComponent tests verify color states, walk-in form submission, and `409` handling.\n\n### Dependencies\n`Depends on: E4-T5, E8-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E8-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E8-T5",
-      "epicNumber": 8,
-      "milestone": "Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In",
-      "title": "[E8-T5] [UI/Design] Camera QR Scanner & Offline 6-Digit PIN Keypad UI (`/dashboard/check-in`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 8: Venue OS Live Operations — Receptionist Grid, Walk-In & QR Check-In**\n\n### Description\nBuild the front-desk check-in screen combining a live mobile/tablet camera QR scanner with a large 6-digit PIN keypad fallback.\n\n### Technical & Design Specification\nDesign: DB-driven court selector at top; camera viewfinder with Electric Emerald corner reticle + prominent `Enter 6-Digit PIN` tab for low-light/offline fallback. On success, display full-width Emerald `Verified — Allow Entry` card showing player name, booking ref, court, and slot time; on failure, display Red alert banner with exact error reason.\n\n### Target File Paths\n- `apps/web/src/app/dashboard/check-in/page.tsx`\n- `apps/web/src/components/venue-os/QrCheckInScanner.tsx`\n\n### Acceptance Criteria\n- [ ] Both QR scan callback and 6-digit PIN submit call `POST /api/venue-os/check-in`.\n- [ ] Success card and error banner render clearly on mobile and tablet screens.\n\n### Automated Tests Required\nComponent tests verify PIN submission flow, court selection, and success/error states.\n\n### Dependencies\n`Depends on: E8-T3, E8-T4`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E8-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E9-T1",
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[E9-T1] [Backend/Payments] 100% Full-Refund Cancellation API (`POST /api/bookings/[id]/cancel`) & Offset Ledger",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend",
-        "payments"
-      ],
-      "body": "### Parent Epic\n**Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard**\n\n### Description\nImplement player self-service cancellation (within DB-configured cutoff window) and venue-initiated emergency cancellation (anytime), issuing a 100% full refund with zero retained platform fee and balancing offset ledger rows.\n\n### Technical & Design Specification\nRead cutoff window from venue/DB `platform_configs` (`default_cancellation_cutoff_minutes`). Compute `amountRefundedPaise = booking.total_price_paise` (100% base + 100% platform fee). Inside a PG transaction: set `status = 'cancelled'`, post append-only balancing offset `ledger_entries` with `idempotency_key = 'refund_' + booking.id`. Trigger `PaymentProvider.initiateRefund`.\n\n### Target File Paths\n- `apps/web/src/app/api/bookings/[id]/cancel/route.ts`\n- `packages/payments/src/refunds.ts`\n- `apps/web/src/app/api/bookings/[id]/cancel/__tests__/cancel.test.ts`\n\n### Acceptance Criteria\n- [ ] 100% of `total_price_paise` (including any platform fee) is refunded — zero retained fee.\n- [ ] Ledger remains balanced (`SUM(debit) === SUM(credit)`) and cancelled slot becomes immediately re-bookable.\n- [ ] Player cancellations past DB cutoff return `400 CANCELLATION_WINDOW_CLOSED`, while venue owners can still trigger emergency cancellation.\n\n### Automated Tests Required\nIntegration tests verify 100% refund math, offset ledger balance, cutoff enforcement, and slot re-bookability.\n\n### Dependencies\n`Depends on: E6-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E9-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E9-T2",
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[E9-T2] [Payments] T+1 RazorpayX Batch Payout Job & Idempotent Settlement Ledger Posting",
-      "labels": [
-        "task",
-        "phase-1",
-        "payments"
-      ],
-      "body": "### Parent Epic\n**Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard**\n\n### Description\nCompute each venue's unsettled `venue_payable` balance strictly from `ledger_entries`, initiate T+1 batch payouts via `PaymentProvider.createPayout` (RazorpayX), and post balancing settlement ledger entries.\n\n### Technical & Design Specification\nQuery `SUM(credits) - SUM(debits)` on each venue's `venue_payable` account for eligible T+1 bookings. Create `venue_settlements` record (`payout_reference`), call `PaymentProvider.createPayout`, and post balancing settlement ledger entries with `idempotency_key = 'settle_' + payout_reference`. Protect cron route with `CRON_SECRET`.\n\n### Target File Paths\n- `apps/web/src/lib/settlements/t1-payout.ts`\n- `apps/web/src/app/api/internal/cron/settlements/route.ts`\n- `apps/web/src/lib/settlements/__tests__/t1-payout.test.ts`\n\n### Acceptance Criteria\n- [ ] Payout amount matches ledger sum to the exact paise (`0` variance).\n- [ ] Re-running the settlement job for the same `payout_reference` is strictly idempotent.\n\n### Automated Tests Required\nIntegration tests verify exact paise payout calculation, idempotent re-runs, and failed-payout status handling.\n\n### Dependencies\n`Depends on: E9-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E9-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E9-T3",
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[E9-T3] [Backend] Venue Settlements History & Live Balance API (`GET /api/venue-os/venues/[id]/settlements`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "backend"
-      ],
-      "body": "### Parent Epic\n**Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard**\n\n### Description\nExpose cursor-paginated settlement history, live `ledgerBalancePaise`, and direct-link (0% fee) vs. marketplace revenue totals strictly to `venue_owner` and `admin`.\n\n### Technical & Design Specification\nSupport `cursor` and `limit` query params. Compute KPIs directly from PostgreSQL `ledger_entries` and `bookings` (zero hardcoded numbers). Reject `venue_staff` and `player` with `403`.\n\n### Target File Paths\n- `apps/web/src/app/api/venue-os/venues/[id]/settlements/route.ts`\n- `apps/web/src/app/api/venue-os/venues/[id]/settlements/__tests__/settlements.test.ts`\n\n### Acceptance Criteria\n- [ ] Returns `{ settlements, ledgerBalancePaise, summary }` in exact integer paise.\n- [ ] `venue_staff` receives `403 Forbidden`.\n\n### Automated Tests Required\nIntegration tests verify RBAC, cursor pagination, and ledger sum accuracy.\n\n### Dependencies\n`Depends on: E9-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E9-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E9-T4",
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[E9-T4] [UI/Design] Player Self-Service Cancellation Dialog & Instant Refund Receipt UI",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard**\n\n### Description\nAdd a clear self-service cancellation modal on `/bookings/[id]` displaying the guaranteed 100% refund amount and post-cancellation receipt badge.\n\n### Technical & Design Specification\nDesign: Accessible `Dialog` showing `'100% Full Refund (₹X — ₹0 Fee Retained)'` derived from DB `totalPricePaise`, cutoff notice, loading state during `POST /api/bookings/[id]/cancel`, and updated `Cancelled & Refunded` badge showing `refundId`.\n\n### Target File Paths\n- `apps/web/src/components/booking/CancelBookingDialog.tsx`\n\n### Acceptance Criteria\n- [ ] Displays exact 100% refund amount formatted from integer paise.\n- [ ] Updates booking pass UI immediately to `Cancelled & Refunded` on success.\n\n### Automated Tests Required\nComponent tests verify refund display, loading/error states, and post-cancel status update.\n\n### Dependencies\n`Depends on: E7-T5, E9-T1`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E9-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E9-T5",
-      "epicNumber": 9,
-      "milestone": "Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard",
-      "title": "[E9-T5] [UI/Design] Venue Owner T+1 Settlement & Commission Audit Portal (`/dashboard/settlements`)",
-      "labels": [
-        "task",
-        "phase-1",
-        "ui",
-        "design"
-      ],
-      "body": "### Parent Epic\n**Epic 9: Cancellation, 100% Full-Refund Engine & T+1 Settlement Dashboard**\n\n### Description\nBuild the venue owner financial portal displaying net payable balance, 0% direct-link gross revenue, marketplace commission audit, refunds, and paginated T+1 payout history.\n\n### Technical & Design Specification\nDesign: 4 top KPI cards in `tabular-nums` (`Net Payable Balance`, `0% Direct-Link Revenue`, `Marketplace Revenue & Commission`, `Total Refunds`) + responsive settlement table with status badges (`Settled` Emerald, `Processing` Amber, `Failed` Red) and cursor `Load More` button. All figures fetched live from `/api/venue-os/venues/[id]/settlements`.\n\n### Target File Paths\n- `apps/web/src/app/dashboard/settlements/page.tsx`\n- `apps/web/src/components/venue-os/SettlementSummaryCards.tsx`\n- `apps/web/src/components/venue-os/SettlementHistoryTable.tsx`\n\n### Acceptance Criteria\n- [ ] All currency values render via `formatInrFromPaise` with zero hardcoded KPIs.\n- [ ] Status badges and cursor pagination work cleanly on mobile and desktop.\n\n### Automated Tests Required\nComponent tests verify KPI rendering, status badges, and pagination trigger.\n\n### Dependencies\n`Depends on: E4-T5, E9-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E9-T5` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E10-T1",
-      "epicNumber": 10,
-      "milestone": "Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "title": "[E10-T1] [QA] 50-Concurrent-Request Slot Race Condition Test Suite (Vitest)",
-      "labels": [
-        "task",
-        "phase-1",
-        "qa"
-      ],
-      "body": "### Parent Epic\n**Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite**\n\n### Description\nStress-test the slot-locking engine with 50 simultaneous users competing for the exact same court slot, plus a direct PostgreSQL race bypassing Redis.\n\n### Technical & Design Specification\nFire 50 parallel `POST /api/bookings/hold` requests (`Promise.all`) against Dev/Test DB + Redis. Assert: exactly `1` returns `200`/`201`, exactly `49` return `409 SLOT_ALREADY_LOCKED`, and DB holds exactly `1` active booking. Also fire 10 direct concurrent SQL inserts bypassing Redis to prove `unique_active_court_slot` blocks double insertion.\n\n### Target File Paths\n- `apps/web/src/__tests__/concurrency/slot-race.test.ts`\n\n### Acceptance Criteria\n- [ ] 50-way race yields exactly 1 winner and 49 `409` conflicts across 3 consecutive runs.\n- [ ] Direct DB race yields exactly 1 inserted row and 9 PG `23505` rejections.\n\n### Automated Tests Required\n`pnpm test` executes and passes the concurrency suite with zero flakiness.\n\n### Dependencies\n`Depends on: E5-T3, E6-T3, E8-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E10-T1` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E10-T2",
-      "epicNumber": 10,
-      "milestone": "Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "title": "[E10-T2] [QA] Global Double-Entry Ledger, Regulars & Zero-Fee Refund Invariant Suite",
-      "labels": [
-        "task",
-        "phase-1",
-        "qa"
-      ],
-      "body": "### Parent Epic\n**Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite**\n\n### Description\nAudit the entire financial engine across a mixed sequence of direct bookings, marketplace bookings, walk-ins, duplicate webhooks, 100% refunds, and T+1 settlements.\n\n### Technical & Design Specification\nAssert across every `transaction_group_id` and globally on `ledger_entries`: `SUM(debit_paise) - SUM(credit_paise) === 0`, zero non-integer or `<= 0` entries, zero retained platform fee on refunded bookings, and `0` platform fee on repeat bookings by `venue_regulars`.\n\n### Target File Paths\n- `packages/payments/src/__tests__/ledger-invariants.test.ts`\n\n### Acceptance Criteria\n- [ ] Global and per-transaction ledger variance equals exactly `0` paise.\n- [ ] All financial invariants pass after full mixed lifecycle execution.\n\n### Automated Tests Required\n`pnpm --filter @repo/payments test` passes with zero variance.\n\n### Dependencies\n`Depends on: E9-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E10-T2` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E10-T3",
-      "epicNumber": 10,
-      "milestone": "Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "title": "[E10-T3] [QA] Playwright E2E: Branded Booking (`/v/[slug]`) → Mocked UPI → QR Check-In",
-      "labels": [
-        "task",
-        "phase-1",
-        "qa"
-      ],
-      "body": "### Parent Epic\n**Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite**\n\n### Description\nVerify the complete player-to-receptionist golden path end-to-end on a mobile viewport against the Dev DB.\n\n### Technical & Design Specification\nOn `390x844` viewport: open seeded `/v/smash-arena-gachibowli`, assert all local WebP images return `200` and zero external stock domains are requested, select tomorrow's 18:00 IST slot, complete inline mocked OTP, fire mocked Razorpay `payment.captured` webhook, read QR/PIN on `/bookings/[id]`, sign in as `venue_staff` on `/dashboard/check-in`, validate check-in, and assert status becomes `checked_in`.\n\n### Target File Paths\n- `apps/web/playwright.config.ts`\n- `apps/web/e2e/direct-booking-to-checkin.spec.ts`\n\n### Acceptance Criteria\n- [ ] Full E2E booking-to-check-in flow passes without manual intervention.\n- [ ] Zero external image requests or console errors during test run.\n\n### Automated Tests Required\n`pnpm --filter web test:e2e` exits `0`.\n\n### Dependencies\n`Depends on: E7-T5, E8-T5, E10-T1, E10-T2`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E10-T3` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
-    },
-    {
-      "id": "E10-T4",
-      "epicNumber": 10,
-      "milestone": "Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite",
-      "title": "[E10-T4] [QA] Playwright E2E: Walk-In Collision, 100% Refund & Full Monorepo Gate",
-      "labels": [
-        "task",
-        "phase-1",
-        "qa"
-      ],
-      "body": "### Parent Epic\n**Epic 10: Concurrency, Ledger Integrity & End-to-End Verification Suite**\n\n### Description\nVerify front-desk walk-in collision prevention, player 100% self-service cancellation refund, and the final full-monorepo verification gate.\n\n### Technical & Design Specification\nStaff logs 1-tap walk-in on `/dashboard/grid` -> player opens `/v/[slug]` and sees slot disabled as `Booked`. Player cancels another confirmed booking on `/bookings/[id]` -> sees `100% Refunded` receipt and slot re-opens as `Available`.\n\n### Target File Paths\n- `apps/web/e2e/walkin-and-cancellation.spec.ts`\n\n### Acceptance Criteria\n- [ ] Walk-in immediately blocks public booking on the same slot.\n- [ ] Cancellation refunds 100% and re-opens the slot.\n- [ ] `pnpm typecheck && pnpm lint && pnpm test && pnpm --filter web test:e2e` exits `0`.\n\n### Automated Tests Required\nFull CI gate passes cleanly.\n\n### Dependencies\n`Depends on: E9-T4, E9-T5, E10-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E10-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Integer paise (`100 paise = ₹1.00`) used for all currency values\n- [ ] Zero external stock image URLs; all visuals wired via `packages/ui/src/assets.ts`\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` exits `0`\n"
+      "body": "### Parent Epic\n**Epic 16: Native Mobile App (`apps/mobile` — Expo React Native iOS & Android)**\n\n### Description\nBuild the offline-cached Digital Ticket Wallet (QR code + 6-digit PIN + 100% self-service cancel), Player Profile (Elo badge, wallet credit, passes), and a native Staff Mode (`expo-camera` barcode scanner + 6-digit PIN fallback + 1-tap walk-in grid) for `venue_staff` and `venue_owner` accounts.\n\n### UI Behaviour, Design & Motion Feel\nDesign & Motion: Wallet-style stacked booking pass cards with high-brightness QR modal, emerald verified check-in flash with haptic confirmation on native camera scan, and role-gated `Switch to Venue Staff Mode` toggle in Profile.\n\n### Backend, API & DB Work\nCaches confirmed bookings locally in AsyncStorage/SecureStore for offline QR display; Staff scanner calls `POST /api/venue-os/check-in` and `POST /api/venue-os/walk-ins`.\n\n### Target File Paths\n- `apps/mobile/app/(tabs)/tickets.tsx`\n- `apps/mobile/app/(tabs)/profile.tsx`\n- `apps/mobile/app/staff/check-in.tsx`\n- `apps/mobile/app/staff/grid.tsx`\n\n### Acceptance Criteria\n- [ ] Confirmed QR pass and 6-digit PIN remain viewable even in Airplane Mode.\n- [ ] Staff camera scan validates QR HMAC and flips booking to `checked_in`.\n\n### Automated Tests Required\nTests verify offline pass caching, check-in payload dispatch, and role-gated staff toggle.\n\n### Dependencies\n`Depends on: E15-T1, E16-T3`\n\n### Mandatory Antigravity PR Gate\n- [ ] Strictly scoped to `E16-T4` (One Task = One PR)\n- [ ] Zero hardcoded dynamic/DB values (cities, localities, sports, venues, prices, configs come from PostgreSQL)\n- [ ] Dev DB / Prod DB environment isolation respected\n- [ ] Matches `docs/DESIGN_MOTION_SPEC.md` spring physics & polish (for UI/Mobile tasks)\n- [ ] Integer paise (`100 paise = ₹1.00`) for all money; balanced double-entry ledger\n- [ ] Zero external stock image URLs\n- [ ] `pnpm typecheck && pnpm lint && pnpm test` passes with zero errors\n"
     }
   ]
 }
