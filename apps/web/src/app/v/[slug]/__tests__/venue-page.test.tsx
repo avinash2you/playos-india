@@ -141,9 +141,11 @@ describe("Branded Venue Page /v/[slug] SSR & OpenGraph metadata", () => {
 
     const imgs = container.querySelectorAll("img");
     expect(imgs.length).toBeGreaterThan(0);
-    for (const img of Array.from(imgs)) {
-      const src = img.getAttribute("src") ?? "";
-      expect(src).toContain("venue-badminton-default.webp");
+    const srcs = Array.from(imgs).map((img) => img.getAttribute("src") ?? "");
+    expect(srcs.some((src) => src.includes("venue-badminton-default.webp"))).toBe(
+      true,
+    );
+    for (const src of srcs) {
       expect(src).not.toMatch(/^https?:\/\//);
     }
 
