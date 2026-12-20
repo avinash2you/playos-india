@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import { APP_ASSETS, Badge, formatInrFromPaise } from "@playos/ui";
+import {
+  CancelBookingDialog,
+  type BookingCancellationResult,
+} from "./CancelBookingDialog";
 
 export interface BookingPassData {
   bookingId: string;
@@ -22,6 +28,7 @@ export interface BookingPassData {
   checkInPin: string;
   qrMatrix: boolean[][];
   checkedInAt: string | null;
+  cancellationCutoffMinutes?: number | null;
 }
 
 export interface BookingPassCardProps {
@@ -68,14 +75,21 @@ function resolveStatusLabel(status: string): {
       return { label: "Payment Pending", variant: "held" };
     case "cancelled":
     case "expired":
-      return { label: status === "cancelled" ? "Cancelled" : "Expired", variant: "booked" };
+      return {
+        label: status === "cancelled" ? "Cancelled & Refunded" : "Expired",
+        variant: "booked",
+      };
     default:
       return { label: status, variant: "secondary" };
   }
 }
 
 export function BookingPassCard({ pass }: BookingPassCardProps) {
-  const statusMeta = resolveStatusLabel(pass.status);
+  const [currentStatus, setCurrentStatus] = useState(pass.status);
+  const [cancellationReceipt, setCancellationReceipt] =
+    useState<BookingCancellationResult | null>(null);
+
+  const statusMeta = resolveStatusLabel(currentStatus);
   const matrixSize = pass.qrMatrix.length || 21;
   const timeRange = `${formatIstTime12h(pass.startTime)} – ${formatIstTime12h(pass.endTime)} IST`;
   const whatsappUrl = buildWhatsAppShareUrl(pass);
@@ -219,7 +233,30 @@ export function BookingPassCard({ pass }: BookingPassCardProps) {
             >
               Book Another Slot
             </a>
+            {currentStatus === "confirmed" && (
+              <CancelBookingDialog
+                bookingId={pass.bookingId}
+                bookingReference={pass.bookingReference}
+                totalPricePaise={pass.totalPricePaise}
+                cancellationCutoffMinutes={pass.cancellationCutoffMinutes}
+                onCancelled={(res) => {
+                  setCurrentStatus("cancelled");
+                  setCancellationReceipt(res);
+                }}
+              />
+            )}
           </div>
+          {cancellationReceipt && (
+            <div
+              role="status"
+              data-testid="pass-refund-receipt"
+              className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-900"
+            >
+              <strong>Cancelled & Refunded:</strong>{" "}
+              {formatInrFromPaise(cancellationReceipt.amountRefundedPaise)} ·{" "}
+              <span className="font-mono">{cancellationReceipt.refundId}</span>
+            </div>
+          )}
         </div>
       </div>
     </article>
