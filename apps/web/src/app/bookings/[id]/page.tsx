@@ -8,6 +8,7 @@ import {
   cities,
   courts,
   getDb,
+  platformConfigs,
   serviceableLocalities,
   sportsCatalog,
   venues,
@@ -47,42 +48,50 @@ export default async function BookingPassPage({ params }: BookingPassPageProps) 
   }
 
   const db = getDb();
-  const [row] = await db
-    .select({
-      bookingId: bookings.id,
-      bookingReference: bookings.bookingReference,
-      bookingUserId: bookings.userId,
-      status: bookings.status,
-      slotDate: bookings.slotDate,
-      startTime: bookings.startTime,
-      endTime: bookings.endTime,
-      basePricePaise: bookings.basePricePaise,
-      platformFeePaise: bookings.platformFeePaise,
-      totalPricePaise: bookings.totalPricePaise,
-      checkInPin: bookings.checkInPin,
-      checkedInAt: bookings.checkedInAt,
-      courtId: courts.id,
-      courtName: courts.name,
-      venueId: venues.id,
-      venueOwnerId: venues.ownerId,
-      venueName: venues.name,
-      venueSlug: venues.slug,
-      venueAddress: venues.address,
-      sportDisplayName: sportsCatalog.displayName,
-      localityName: serviceableLocalities.name,
-      cityName: cities.name,
-    })
-    .from(bookings)
-    .innerJoin(courts, eq(bookings.courtId, courts.id))
-    .innerJoin(venues, eq(courts.venueId, venues.id))
-    .innerJoin(sportsCatalog, eq(courts.sportId, sportsCatalog.id))
-    .innerJoin(
-      serviceableLocalities,
-      eq(venues.localityId, serviceableLocalities.id),
-    )
-    .innerJoin(cities, eq(serviceableLocalities.cityId, cities.id))
-    .where(eq(bookings.id, parsedId.data))
-    .limit(1);
+  const [[row], [cutoffCfg]] = await Promise.all([
+    db
+      .select({
+        bookingId: bookings.id,
+        bookingReference: bookings.bookingReference,
+        bookingUserId: bookings.userId,
+        status: bookings.status,
+        slotDate: bookings.slotDate,
+        startTime: bookings.startTime,
+        endTime: bookings.endTime,
+        basePricePaise: bookings.basePricePaise,
+        platformFeePaise: bookings.platformFeePaise,
+        totalPricePaise: bookings.totalPricePaise,
+        checkInPin: bookings.checkInPin,
+        checkedInAt: bookings.checkedInAt,
+        courtId: courts.id,
+        courtName: courts.name,
+        venueId: venues.id,
+        venueOwnerId: venues.ownerId,
+        venueName: venues.name,
+        venueSlug: venues.slug,
+        venueAddress: venues.address,
+        venueCancellationCutoffMinutes: venues.cancellationCutoffMinutes,
+        sportDisplayName: sportsCatalog.displayName,
+        localityName: serviceableLocalities.name,
+        cityName: cities.name,
+      })
+      .from(bookings)
+      .innerJoin(courts, eq(bookings.courtId, courts.id))
+      .innerJoin(venues, eq(courts.venueId, venues.id))
+      .innerJoin(sportsCatalog, eq(courts.sportId, sportsCatalog.id))
+      .innerJoin(
+        serviceableLocalities,
+        eq(venues.localityId, serviceableLocalities.id),
+      )
+      .innerJoin(cities, eq(serviceableLocalities.cityId, cities.id))
+      .where(eq(bookings.id, parsedId.data))
+      .limit(1),
+    db
+      .select({ valueJson: platformConfigs.valueJson })
+      .from(platformConfigs)
+      .where(eq(platformConfigs.key, "default_cancellation_cutoff_minutes"))
+      .limit(1),
+  ]);
 
   if (!row) {
     notFound();
@@ -154,6 +163,11 @@ export default async function BookingPassPage({ params }: BookingPassPageProps) 
     checkInPin: row.checkInPin ?? "000000",
     qrMatrix,
     checkedInAt: row.checkedInAt ? row.checkedInAt.toISOString() : null,
+    cancellationCutoffMinutes:
+      row.venueCancellationCutoffMinutes ??
+      (Number.isInteger(Number(cutoffCfg?.valueJson))
+        ? Number(cutoffCfg?.valueJson)
+        : null),
   };
 
   return (
