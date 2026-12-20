@@ -1,0 +1,19 @@
+{
+  "name": "@playos/validators",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.19",
+    "eslint": "^8.57.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.7"
+  }
+}
