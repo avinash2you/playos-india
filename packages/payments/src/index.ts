@@ -16,6 +16,18 @@ export {
 } from "./interface";
 export { DEFAULT_MOCK_WEBHOOK_SECRET, MockPaymentProvider } from "./mock-provider";
 export { RazorpayProvider, type RazorpayProviderConfig } from "./razorpay-provider";
+export {
+  LedgerValidationError,
+  assertBalancedLedgerLines,
+  buildConfirmedBookingLedgerLines,
+  computeBookingFeeAttribution,
+  postBalancedLedgerTransaction,
+  recordConfirmedBookingLedger,
+  type LedgerPostingLine,
+  type LedgerRepository,
+  type PersistedLedgerEntry,
+  type PlatformAndVenueLedgerAccounts,
+} from "./ledger";
 
 /**
  * Resolves the configured PaymentProvider based strictly on environment variables.
