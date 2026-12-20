@@ -11,7 +11,11 @@
     "dev": "turbo run dev",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "db:migrate:dev": "pnpm --filter @playos/db db:migrate:dev",
+    "db:migrate:prod": "pnpm --filter @playos/db db:migrate:prod",
+    "db:seed:dev": "pnpm --filter @playos/db db:seed:dev",
+    "db:seed:prod-ref": "pnpm --filter @playos/db db:seed:prod-ref"
   },
   "devDependencies": {
     "@types/node": "^20.17.19",

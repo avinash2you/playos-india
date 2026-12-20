@@ -8,14 +8,23 @@
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "db:migrate:dev": "tsx -e \"import { loadEnvFile, assertNonProductionDatabase, parseEnv } from './src/env'; loadEnvFile('.env.development'); assertNonProductionDatabase(); parseEnv(); console.log('Dev migrate preflight passed (migrations wired in E1-T5).');\"",
+    "db:migrate:prod": "tsx -e \"import { loadEnvFile, parseEnv } from './src/env'; loadEnvFile('.env.production'); const env = parseEnv(); if (env.APP_ENV !== 'production') { throw new Error('db:migrate:prod requires APP_ENV=production'); } console.log('Prod migrate preflight passed (migrations wired in E1-T5).');\"",
+    "db:seed:dev": "tsx -e \"import { loadEnvFile, assertNonProductionDatabase, parseEnv } from './src/env'; loadEnvFile('.env.development'); assertNonProductionDatabase(); parseEnv(); console.log('Dev seed preflight passed (seed-dev.ts wired in E1-T7).');\"",
+    "db:seed:prod-ref": "tsx -e \"import { loadEnvFile, parseEnv } from './src/env'; loadEnvFile('.env.production'); parseEnv(); console.log('Prod reference seed preflight passed (seed-prod-reference.ts wired in E1-T7).');\""
   },
   "dependencies": {
-    "@playos/validators": "workspace:*"
+    "@playos/validators": "workspace:*",
+    "dotenv": "^16.6.1",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^3.4.11",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^20.17.19",
     "eslint": "^8.57.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.3",
     "vitest": "^3.2.7"
   }

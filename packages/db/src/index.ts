@@ -1,2 +1,12 @@
-// Drizzle ORM schema, Dev/Prod DB guards, and seeds will be added in E1-T2 / E1-T5+.
-export {};
+export {
+  APP_ENV_VALUES,
+  ProductionDatabaseGuardError,
+  assertNonProductionDatabase,
+  envSchema,
+  getEnv,
+  loadEnvFile,
+  parseEnv,
+  type AppEnv,
+  type DbEnv,
+} from "./env";
+export { closeDb, createDbClient, getDb, type DbClient } from "./client";
