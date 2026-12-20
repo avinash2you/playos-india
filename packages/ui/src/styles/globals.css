@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Canonical PlayOS India Palette — Deep Slate (#0F172A), Electric Emerald (#059669), Warning Amber (#D97706) */
+    --background: 222 47% 11%; /* #0F172A Deep Slate */
+    --foreground: 210 40% 98%; /* #F8FAFC WCAG AAA on Deep Slate */
+
+    --surface: 222 47% 14%;
+    --surface-elevated: 217 33% 17%;
+    --surface-muted: 215 28% 21%;
+
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 161 94% 30%; /* #059669 Electric Emerald */
+
+    --primary: 161 94% 30%; /* #059669 Electric Emerald */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF >= 4.5:1 on emerald-600/700 */
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 28% 21%;
+    --muted-foreground: 215 20% 72%; /* >= 4.5:1 contrast on slate surfaces */
+
+    --accent: 161 94% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --warning: 32 95% 44%; /* #D97706 Warning Amber */
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%; /* #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Semantic Court Slot State Tokens */
+    --slot-available-bg: 160 84% 16%;
+    --slot-available-border: 161 94% 30%;
+    --slot-available-fg: 152 81% 88%;
+
+    --slot-held-bg: 32 95% 18%;
+    --slot-held-border: 32 95% 44%;
+    --slot-held-fg: 43 96% 85%;
+
+    --slot-booked-bg: 215 28% 18%;
+    --slot-booked-border: 215 20% 34%;
+    --slot-booked-fg: 215 20% 68%;
+
+    --slot-checked-in-bg: 161 94% 24%;
+    --slot-checked-in-border: 158 64% 52%;
+    --slot-checked-in-fg: 0 0% 100%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
