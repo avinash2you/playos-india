@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { coordinatesSchema, uuidSchema } from "./common";
+import { coordinatesSchema, sportSlugSchema, uuidSchema } from "./common";
 
 export const RESERVED_VENUE_SLUGS = [
   "admin",
@@ -83,3 +83,33 @@ export const venueDtoSchema = z.object({
 });
 
 export type VenueDTO = z.infer<typeof venueDtoSchema>;
+
+export const createCourtInputSchema = z.object({
+  venueId: uuidSchema,
+  name: z
+    .string()
+    .trim()
+    .min(1, "Court name is required")
+    .max(50, "Court name must be at most 50 characters"),
+  sportSlug: sportSlugSchema,
+  surfaceType: z
+    .string()
+    .trim()
+    .min(2, "Surface type must be at least 2 characters")
+    .max(50, "Surface type must be at most 50 characters"),
+});
+
+export type CreateCourtInput = z.infer<typeof createCourtInputSchema>;
+
+export const courtDtoSchema = z.object({
+  id: z.string().uuid(),
+  venueId: z.string().uuid(),
+  sportId: z.string().uuid(),
+  sportSlug: z.string(),
+  sportDisplayName: z.string(),
+  name: z.string(),
+  surfaceType: z.string(),
+  isActive: z.boolean(),
+});
+
+export type CourtDTO = z.infer<typeof courtDtoSchema>;
