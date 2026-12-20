@@ -26,7 +26,7 @@ export interface OtpProvider {
  */
 export class ConsoleOtpProvider implements OtpProvider {
   async sendOtp(params: OtpDispatchParams): Promise<OtpDispatchResult> {
-    if (process.env.APP_ENV === "production" || process.env.NODE_ENV === "production") {
+    if (process.env.APP_ENV === "production") {
       throw new Error("ConsoleOtpProvider cannot be used in production");
     }
     const maskedPhone = `${params.phone.slice(0, 6)}****${params.phone.slice(-2)}`;
@@ -283,6 +283,15 @@ export function hashOtp(phone: string, otp: string): string {
 }
 
 export function generateSixDigitOtp(): string {
+  const devFixedOtp = process.env.DEV_FIXED_OTP?.trim();
+  if (
+    devFixedOtp &&
+    /^\d{6}$/.test(devFixedOtp) &&
+    process.env.APP_ENV !== "production" &&
+    process.env.NOTIFICATION_PROVIDER !== "meta_whatsapp"
+  ) {
+    return devFixedOtp;
+  }
   return String(randomInt(0, 1_000_000)).padStart(6, "0");
 }
 
@@ -381,10 +390,15 @@ export class OtpService {
 let sharedDefaultOtpStore: OtpRedisStore | null = null;
 
 export function getDefaultOtpService(): OtpService {
+  const useInMemory =
+    process.env.PLAYOS_USE_IN_MEMORY_REDIS === "1" &&
+    process.env.APP_ENV !== "production";
+
   if (!sharedDefaultOtpStore) {
-    sharedDefaultOtpStore = process.env.REDIS_URL
-      ? new IoredisOtpStore(process.env.REDIS_URL)
-      : new InMemoryOtpStore();
+    sharedDefaultOtpStore =
+      process.env.REDIS_URL && !useInMemory
+        ? new IoredisOtpStore(process.env.REDIS_URL)
+        : new InMemoryOtpStore();
   }
   return new OtpService({
     store: sharedDefaultOtpStore,

@@ -257,6 +257,13 @@ const globalForRedis = globalThis as typeof globalThis & GlobalRedisState;
 export function createRedisSlotLockClient(
   rawEnv: NodeJS.ProcessEnv = process.env,
 ): SlotLockRedisClient {
+  if (
+    rawEnv.PLAYOS_USE_IN_MEMORY_REDIS === "1" &&
+    rawEnv.APP_ENV !== "production"
+  ) {
+    return new InMemorySlotLockRedis();
+  }
+
   if (rawEnv.UPSTASH_REDIS_REST_URL && rawEnv.UPSTASH_REDIS_REST_TOKEN) {
     return new UpstashRestSlotLockRedis(
       rawEnv.UPSTASH_REDIS_REST_URL,
