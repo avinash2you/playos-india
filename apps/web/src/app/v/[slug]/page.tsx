@@ -4,6 +4,7 @@ import React from "react";
 import { getDb } from "@playos/db";
 import { APP_ASSETS } from "@playos/ui";
 import { VenueHero } from "@/components/booking/VenueHero";
+import { SlotBookingClient } from "@/components/booking/SlotBookingClient";
 import { getPublicVenueBySlug } from "@/lib/availability/slot-matrix";
 
 export const dynamic = "force-dynamic";
@@ -80,13 +81,19 @@ export default async function BrandedVenuePage({
           sportNames={uniqueSportNames}
         />
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Courts at {data.venue.name}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Select a court and IST time slot below for instant UPI confirmation.
-          </p>
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-slate-900">
+              Select Court & Slot
+            </h2>
+            <span className="text-xs font-medium text-slate-500">
+              All times in IST
+            </span>
+          </div>
+          <SlotBookingClient
+            venueSlug={data.venue.slug}
+            initialCourts={data.courts}
+          />
         </section>
       </div>
     </main>
