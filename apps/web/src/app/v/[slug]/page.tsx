@@ -1,11 +1,36 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import React from "react";
 import { getDb } from "@playos/db";
 import { APP_ASSETS } from "@playos/ui";
 import { VenueHero } from "@/components/booking/VenueHero";
 import { SlotBookingClient } from "@/components/booking/SlotBookingClient";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
 import { getPublicVenueBySlug } from "@/lib/availability/slot-matrix";
+
+async function readOptionalSessionUser(): Promise<{
+  id: string;
+  phone: string;
+} | null> {
+  try {
+    const cookieStore = cookies();
+    const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+    if (!token || !process.env.SESSION_SECRET) {
+      return null;
+    }
+    const payload = await verifySessionToken(token);
+    if (!payload) {
+      return null;
+    }
+    return {
+      id: payload.userId,
+      phone: payload.phone,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export const dynamic = "force-dynamic";
 
@@ -67,6 +92,13 @@ export default async function BrandedVenuePage({
     notFound();
   }
 
+  const initialUser = await readOptionalSessionUser();
+  const razorpayKeyId =
+    process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim() ??
+    (process.env.RAZORPAY_KEY_ID?.trim().startsWith("rzp_")
+      ? process.env.RAZORPAY_KEY_ID.trim()
+      : "");
+
   const uniqueSportNames = Array.from(
     new Set(data.courts.map((court) => court.sportDisplayName)),
   );
@@ -92,7 +124,10 @@ export default async function BrandedVenuePage({
           </div>
           <SlotBookingClient
             venueSlug={data.venue.slug}
+            venueName={data.venue.name}
             initialCourts={data.courts}
+            initialUser={initialUser}
+            razorpayKeyId={razorpayKeyId}
           />
         </section>
       </div>
