@@ -11,8 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "db:migrate:dev": "tsx -e \"import { loadEnvFile, assertNonProductionDatabase, parseEnv } from './src/env'; loadEnvFile('.env.development'); assertNonProductionDatabase(); parseEnv();\" && drizzle-kit migrate --config=drizzle.config.ts",
     "db:migrate:prod": "tsx -e \"import { loadEnvFile, parseEnv } from './src/env'; loadEnvFile('.env.production'); const env = parseEnv(); if (env.APP_ENV !== 'production') { throw new Error('db:migrate:prod requires APP_ENV=production'); }\" && drizzle-kit migrate --config=drizzle.config.ts",
-    "db:seed:dev": "tsx -e \"import { loadEnvFile, assertNonProductionDatabase, parseEnv } from './src/env'; loadEnvFile('.env.development'); assertNonProductionDatabase(); parseEnv(); console.log('Dev seed preflight passed (seed-dev.ts wired in E1-T7).');\"",
-    "db:seed:prod-ref": "tsx -e \"import { loadEnvFile, parseEnv } from './src/env'; loadEnvFile('.env.production'); parseEnv(); console.log('Prod reference seed preflight passed (seed-prod-reference.ts wired in E1-T7).');\""
+    "db:seed:dev": "tsx src/seed-dev.ts",
+    "db:seed:prod-ref": "tsx src/seed-prod-reference.ts"
   },
   "dependencies": {
     "@playos/validators": "workspace:*",
